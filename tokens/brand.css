@@ -1,0 +1,20 @@
+/* CPUF brand tokens. Text is always black, white or mulberry. */
+:root {
+  --cpuf-white:      #FFFFFF;
+  --cpuf-black:      #000000;
+  --cpuf-mulberry:   #6A1A49;
+
+  --cpuf-green:      #528F6C;
+  --cpuf-gold:       #DAB51A;
+  --cpuf-terracotta: #A74F39;
+
+  --cpuf-sage:       #91CFA7;
+  --cpuf-lime:       #DCE9A4;
+  --cpuf-yellow:     #FFE587;
+  --cpuf-salmon:     #FBB571;
+  --cpuf-orange:     #D77A32;
+
+  /* Headings: Unbounded Semibold, optical kerning, tracking 0. */
+  --cpuf-font-heading: 'Unbounded', sans-serif;
+  --cpuf-heading-weight: 600;
+}

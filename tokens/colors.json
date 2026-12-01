@@ -1,0 +1,20 @@
+{
+  "core": {
+    "white":     { "hex": "#FFFFFF", "rgb": [255, 255, 255], "pantone": "White", "use": "Background; text on dark" },
+    "black":     { "hex": "#000000", "rgb": [0, 0, 0],       "pantone": "Black", "use": "Text; background" },
+    "mulberry":  { "hex": "#6A1A49", "rgb": [106, 26, 73],    "pantone": "222C",  "use": "Text; background; primary brand color" }
+  },
+  "accent": {
+    "green":      { "hex": "#528F6C", "rgb": [82, 143, 108],  "pantone": "625C",  "use": "Accessible for titles and headers" },
+    "gold":       { "hex": "#DAB51A", "rgb": [218, 181, 26],  "pantone": "7752C", "use": "Accent" },
+    "terracotta": { "hex": "#A74F39", "rgb": [167, 79, 57],   "pantone": "7608C", "use": "Accessible for titles and headers (deep orange)" }
+  },
+  "diverging": {
+    "sage":   { "hex": "#91CFA7", "rgb": [145, 207, 167], "pantone": "345C" },
+    "lime":   { "hex": "#DCE9A4", "rgb": [220, 233, 164], "pantone": "2281C" },
+    "yellow": { "hex": "#FFE587", "rgb": [255, 229, 135], "pantone": "1215C" },
+    "salmon": { "hex": "#FBB571", "rgb": [251, 181, 113], "pantone": "714C" },
+    "orange": { "hex": "#D77A32", "rgb": [215, 122, 50],  "pantone": "7413C" }
+  },
+  "note": "The palette follows a diverging scheme (green to yellow to orange/red), like a choropleth map. Text is always set in black, white or mulberry."
+}
