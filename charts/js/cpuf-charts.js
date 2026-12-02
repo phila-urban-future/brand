@@ -12,7 +12,7 @@ export const styles = {
   'mulberry-sage-yellow': { background: palette.mulberry, text: '#FFFFFF', series: [palette.sage, palette.yellow] },
   'mulberry-lime-orange': { background: palette.mulberry, text: '#FFFFFF', series: [palette.lime, palette.orange] },
   'black-sage-yellow':    { background: palette.black,    text: '#FFFFFF', series: [palette.sage, palette.yellow] },
-  'white-mulberry':       { background: palette.white,    text: '#000000', series: [palette.mulberry, palette.sage] }
+  'white-mulberry':       { background: palette.white,    text: '#000000', series: [palette.mulberry, palette.green] }
 };
 
 // Sequential ramps for counts on a white background. `zero` fills a cell whose value is 0.

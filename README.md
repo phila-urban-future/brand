@@ -12,9 +12,9 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `logos/02 Horizontal Logo` | The primary logo, digital and print |
 | `logos/03 Logomark + Extended` | The logomark alone, plus the extended grid graphics |
 | `logos/04 Small Use` | The vertical logo built for small sizes |
-| `logos/05 Wordmark` | Full-name wordmark. The initials wordmark is not in use for now. |
+| `logos/05 Wordmark` | Full-name wordmark. The initials wordmark is not in use for now (its files stay in `02 Initials`). |
 | `logos/06 Starter Kit` | The common PNGs, sorted by color |
-| `fonts/Unbounded` | Unbounded, the typeface of the logo (SIL Open Font License) |
+| `fonts/Unbounded` | Unbounded, the typeface of the logo (SIL Open Font License; see `fonts/README.md`) |
 | `tokens/` | `colors.json` and `brand.css`, including the chart styles and color ramps |
 | `brand.yml` | The same brand in the open [brand.yml](https://posit-dev.github.io/brand-yml/) format, read by Quarto, Shiny and similar tools |
 | `charts/` | Ready-made chart themes for Vega-Lite, matplotlib, ggplot2 and D3 |
@@ -77,9 +77,9 @@ The crew chose four styles and two heat-map ramps. Themes live in `charts/`; the
 | `mulberry-sage-yellow` | Mulberry | Sage, yellow |
 | `mulberry-lime-orange` | Mulberry | Lime, orange |
 | `black-sage-yellow` | Black | Sage, yellow |
-| `white-mulberry` | White | Mulberry, sage |
+| `white-mulberry` | White | Mulberry, green |
 
-Heat maps and other sequential counts go on white, using the `brand` ramp (sage to orange) or the `mulberry-tint` ramp (one hue). Marks need at least 3:1 contrast against their background, and text is black or white only.
+Heat maps and other sequential counts go on white, using the `brand` ramp (sage to orange) or the `mulberry-tint` ramp (one hue). Series marks (bars, lines, points) need at least 3:1 contrast against their background, and text is black or white only. Sequential ramps are exempt at the pale low end, so label the values; the white styles stop at four series colors for the same reason.
 
 ```js
 // Vega-Lite: apply a theme as the spec's config

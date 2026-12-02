@@ -15,7 +15,7 @@ cpuf_styles <- list(
   "mulberry-sage-yellow" = list(bg = "#6A1A49", fg = "#FFFFFF", series = c("#91CFA7", "#FFE587", "#DCE9A4", "#D77A32", "#FBB571", "#FFFFFF")),
   "mulberry-lime-orange" = list(bg = "#6A1A49", fg = "#FFFFFF", series = c("#DCE9A4", "#D77A32", "#91CFA7", "#FFE587", "#FBB571", "#FFFFFF")),
   "black-sage-yellow"    = list(bg = "#000000", fg = "#FFFFFF", series = c("#91CFA7", "#FFE587", "#DCE9A4", "#D77A32", "#FBB571", "#FFFFFF")),
-  "white"                = list(bg = "#FFFFFF", fg = "#000000", series = c("#6A1A49", "#91CFA7", "#D77A32", "#528F6C", "#DAB51A", "#A74F39"))
+  "white"                = list(bg = "#FFFFFF", fg = "#000000", series = c("#6A1A49", "#528F6C", "#D77A32", "#A74F39"))
 )
 cpuf_ramps <- list(
   "brand"         = list(stops = c("#91CFA7", "#DCE9A4", "#FFE587", "#FBB571", "#D77A32"), zero = "#F1F5E1"),

@@ -111,7 +111,7 @@
     }
   },
   "charts": {
-    "note": "Chart styles chosen by the CPUF crew, December 2026. Text is black or white only. A mark needs at least 3:1 contrast against its background.",
+    "note": "Chart styles chosen by the CPUF crew, December 2026. Text is black or white only. Series marks (bars, lines, points) need at least 3:1 contrast against their background. Sequential ramps are exempt at the pale low end: label the values.",
     "styles": {
       "mulberry-sage-yellow": {
         "background": "#6A1A49",
@@ -145,7 +145,7 @@
         "text": "#000000",
         "series": [
           "#6A1A49",
-          "#91CFA7"
+          "#528F6C"
         ],
         "logo": "logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg"
       }

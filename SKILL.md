@@ -13,7 +13,7 @@ Everything needed is in this repo. Read the files named below instead of recreat
 2. **Spelled-out logo.** Use the horizontal logo, which carries the full name. The CPUF initials wordmark is **not in use for now**.
 3. **Headings** are Bricolage Grotesque Bold. **Body** is Inter. Unbounded is the typeface of the logo only; do not set headings in it.
 4. **Text** on charts and graphics is black or white only. Pick whichever has more contrast with its background. Mulberry backgrounds use white text.
-5. **Marks** (bars, cells, lines) need at least 3:1 contrast against their background.
+5. **Series marks** (bars, lines, points) need at least 3:1 contrast against their background. Sequential ramps are exempt at the pale low end: label the values. On white, use only mulberry, green, orange and terracotta as series colors; sage, lime, yellow and gold are too light there.
 
 ## Logo files
 
@@ -38,7 +38,7 @@ White `#FFFFFF`, Black `#000000`, Mulberry `#6A1A49` (core). Green `#528F6C`, Go
 | `mulberry-sage-yellow` | mulberry | sage, yellow | white one-color |
 | `mulberry-lime-orange` | mulberry | lime, orange | white one-color |
 | `black-sage-yellow` | black | sage, yellow | white one-color |
-| `white-mulberry` | white | mulberry, sage | full-color |
+| `white-mulberry` | white | mulberry, green | full-color |
 
 For counts on a white background (heat maps), use a sequential ramp: `brand` (sage, lime, yellow, salmon, orange, with a pale zero) or `mulberry-tint` (one hue). On dark backgrounds, do not use the ramps.
 

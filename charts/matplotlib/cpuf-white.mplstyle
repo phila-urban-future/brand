@@ -17,7 +17,7 @@ axes.spines.top: False
 axes.spines.right: False
 axes.spines.left: False
 axes.linewidth: 1.5
-axes.prop_cycle: cycler('color', ['6A1A49', '91CFA7', 'D77A32', '528F6C', 'DAB51A', 'A74F39'])
+axes.prop_cycle: cycler('color', ['6A1A49', '528F6C', 'D77A32', 'A74F39'])
 font.family: sans-serif
 font.sans-serif: Inter, Helvetica Neue, Arial, DejaVu Sans
 axes.titlesize: 16
