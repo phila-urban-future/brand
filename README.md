@@ -1,29 +1,45 @@
 # CPUF brand
 
-Logos, fonts and color tokens for the Center for Philadelphia's Urban Future.
+Logos, fonts, color tokens, chart themes and templates for the Center for Philadelphia's Urban Future.
 
 Use the files as provided. Please don't recreate, redraw or alter the logo.
 
 ## What's here
 
-| Folder | Contents |
+| Path | Contents |
 |---|---|
 | `logos/01 Vertical Logo` | Stacked logo, digital (PNG, SVG, JPG) and print (AI, EPS, PDF) |
 | `logos/02 Horizontal Logo` | The primary logo, digital and print |
 | `logos/03 Logomark + Extended` | The logomark alone, plus the extended grid graphics |
 | `logos/04 Small Use` | The vertical logo built for small sizes |
-| `logos/05 Wordmark` | Full name and initials wordmarks, without the icon |
+| `logos/05 Wordmark` | Full-name wordmark. The initials wordmark is not in use for now. |
 | `logos/06 Starter Kit` | The common PNGs, sorted by color |
-| `fonts/Unbounded` | Unbounded, the logo and heading typeface (SIL Open Font License) |
-| `tokens/` | `colors.json` and `brand.css` with the palette |
+| `fonts/Unbounded` | Unbounded, the typeface of the logo (SIL Open Font License) |
+| `tokens/` | `colors.json` and `brand.css`, including the chart styles and color ramps |
+| `brand.yml` | The same brand in the open [brand.yml](https://posit-dev.github.io/brand-yml/) format, read by Quarto, Shiny and similar tools |
+| `charts/` | Ready-made chart themes for Vega-Lite, matplotlib, ggplot2 and D3 |
+| `templates/` | SVG frames for social posts and report figures, with the right logo already placed |
+| `examples/` | Example charts built with the themes, with rendered PNGs |
+| `SKILL.md` | The rules in a form an AI assistant can load before making anything for CPUF |
 
-## Using the logo
+## House rules for the logo
 
-- **Horizontal is the primary logo.** Use the vertical (stacked) logo only when the horizontal is too wide.
-- **Logomark alone** only where the organization's name already appears nearby, such as a profile picture next to the account name.
-- **Small sizes.** Under 70px wide, use the small-use vertical logo. Never show the logo below 40px wide. Never show the logomark below 20px wide.
-- **Backgrounds.** Full-color logos go on white, black or mulberry only. On photographs and other colors, use the one-color logo in black or white.
-- **Clear space.** Keep other elements away from the logo; don't crowd it.
+These are stricter than the original design guidelines.
+
+| Background | Logo | Text |
+|---|---|---|
+| White | Full-color logo (`02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg`) | Black |
+| Mulberry, black, or any dark color | One-color white (`.../02 White/CPUF_Horizontal_WhiteFill.svg`) | White |
+| Sage, lime, yellow, salmon, orange | One-color black (`.../03 Black/CPUF_Horizontal_BlackFill.svg`) | Black |
+| Photograph | One-color black or white, whichever has more contrast | |
+
+- **The full-color logo goes on white only.** The original guidelines also allowed it on black and mulberry; we do not.
+- **Mulberry backgrounds use white text** and the white one-color logo.
+- **Use the spelled-out logo.** The horizontal logo carries the full name. The CPUF initials wordmark is not in use for now.
+- Horizontal is the primary logo. Use the vertical (stacked) logo only when the horizontal is too wide.
+- The logomark alone is only for places where the organization's name already appears nearby, such as a profile picture next to the account name.
+- **Small sizes.** Under 70px wide, use the small-use vertical logo. Never show the logo below 40px wide, or the logomark below 20px wide.
+- Keep clear space around the logo; don't crowd it.
 
 ## Colors
 
@@ -41,11 +57,50 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | Diverging | Salmon | `#FBB571` |
 | Diverging | Orange | `#D77A32` |
 
-Text is always set in black, white or mulberry. Green and the deep orange (terracotta) are accessible options for titles and headers. The accents are based on a diverging scheme like a choropleth map, so they work well for charts.
+Text on pages is black, white or mulberry; text on charts is black or white. Green and the deep orange (terracotta) are accessible options for titles and headers. The diverging colors work like a choropleth scale, so they suit charts.
 
 ## Typography
 
-Unbounded, Semibold, for headings. Set it with optical kerning and tracking at 0. Light and Black weights are available for display use. Body text can use any readable companion face.
+- **Headings: Bricolage Grotesque Bold.** Chosen by the crew in December 2026. This updates the original guidelines, which specified Unbounded for headings.
+- **Body: Inter.**
+- **Unbounded** is the typeface of the logo only. Do not retype the logo.
+
+Load the web fonts with
+`https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap`
+
+## Charts
+
+The crew chose four styles and two heat-map ramps. Themes live in `charts/`; the rules and the file list are in `SKILL.md`.
+
+| Style | Background | Marks |
+|---|---|---|
+| `mulberry-sage-yellow` | Mulberry | Sage, yellow |
+| `mulberry-lime-orange` | Mulberry | Lime, orange |
+| `black-sage-yellow` | Black | Sage, yellow |
+| `white-mulberry` | White | Mulberry, sage |
+
+Heat maps and other sequential counts go on white, using the `brand` ramp (sage to orange) or the `mulberry-tint` ramp (one hue). Marks need at least 3:1 contrast against their background, and text is black or white only.
+
+```js
+// Vega-Lite: apply a theme as the spec's config
+const config = await (await fetch('charts/vega-lite/cpuf-mulberry-sage-yellow.json')).json();
+vegaEmbed('#chart', spec, { config: config.config });
+```
+
+```python
+import cpuf_mpl            # charts/matplotlib
+cpuf_mpl.use("mulberry-sage-yellow")
+```
+
+```r
+source("charts/ggplot/theme_cpuf.R"); cpuf_fonts()   # cpuf_fonts() loads Inter and Bricolage Grotesque if showtext is installed
+p <- ggplot(d, aes(year, n, fill = outcome)) + geom_col() + theme_cpuf("mulberry-sage-yellow") + scale_fill_cpuf("mulberry-sage-yellow")
+cpuf_ggsave("chart.png", p, style = "mulberry-sage-yellow")   # exact brand colors; R's default macOS PNG device shifts them
+```
+
+## Using this with AI assistants
+
+Point the assistant at this repo, or load `SKILL.md` (as a Claude skill, or by pasting it). It lists the rules and the exact files, so the assistant uses the real logo, colors and themes instead of approximating them.
 
 ## Questions
 

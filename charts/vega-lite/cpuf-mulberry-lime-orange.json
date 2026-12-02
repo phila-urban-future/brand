@@ -1,0 +1,101 @@
+{
+  "$comment": "CPUF chart theme 'mulberry-lime-orange'. Use as the Vega-Lite `config`. Text is #FFFFFF. Headings Bricolage Grotesque Bold, body Inter.",
+  "config": {
+    "background": "#6A1A49",
+    "font": "Inter, system-ui, sans-serif",
+    "padding": {
+      "left": 20,
+      "right": 20,
+      "top": 20,
+      "bottom": 16
+    },
+    "title": {
+      "font": "Bricolage Grotesque, Helvetica Neue, Arial, sans-serif",
+      "fontWeight": 700,
+      "fontSize": 22,
+      "color": "#FFFFFF",
+      "anchor": "start",
+      "subtitleFont": "Inter, system-ui, sans-serif",
+      "subtitleFontSize": 13,
+      "subtitleColor": "#FFFFFF",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "labelColor": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "domainColor": "#FFFFFF",
+      "tickColor": "#FFFFFF",
+      "gridColor": "#FFFFFF",
+      "gridOpacity": 0.16,
+      "domainWidth": 1.5
+    },
+    "axisX": {
+      "grid": false
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "labelFontSize": 12,
+      "labelColor": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "symbolType": "square",
+      "symbolSize": 110,
+      "orient": "top",
+      "direction": "horizontal",
+      "title": null
+    },
+    "view": {
+      "stroke": null
+    },
+    "mark": {
+      "color": "#DCE9A4",
+      "font": "Inter, system-ui, sans-serif"
+    },
+    "bar": {
+      "fill": "#DCE9A4"
+    },
+    "text": {
+      "font": "Inter, system-ui, sans-serif",
+      "color": "#FFFFFF"
+    },
+    "range": {
+      "category": [
+        "#DCE9A4",
+        "#D77A32",
+        "#91CFA7",
+        "#FFE587",
+        "#FBB571",
+        "#FFFFFF"
+      ],
+      "ramp": [
+        "#F1F5E1",
+        "#91CFA7",
+        "#DCE9A4",
+        "#FFE587",
+        "#FBB571",
+        "#D77A32"
+      ],
+      "heatmap": [
+        "#F1F5E1",
+        "#91CFA7",
+        "#DCE9A4",
+        "#FFE587",
+        "#FBB571",
+        "#D77A32"
+      ],
+      "ordinal": [
+        "#91CFA7",
+        "#DCE9A4",
+        "#FFE587",
+        "#FBB571",
+        "#D77A32"
+      ]
+    }
+  }
+}

@@ -1,20 +1,200 @@
 {
   "core": {
-    "white":     { "hex": "#FFFFFF", "rgb": [255, 255, 255], "pantone": "White", "use": "Background; text on dark" },
-    "black":     { "hex": "#000000", "rgb": [0, 0, 0],       "pantone": "Black", "use": "Text; background" },
-    "mulberry":  { "hex": "#6A1A49", "rgb": [106, 26, 73],    "pantone": "222C",  "use": "Text; background; primary brand color" }
+    "white": {
+      "hex": "#FFFFFF",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "pantone": "White",
+      "use": "Background; text on dark"
+    },
+    "black": {
+      "hex": "#000000",
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "pantone": "Black",
+      "use": "Text; background"
+    },
+    "mulberry": {
+      "hex": "#6A1A49",
+      "rgb": [
+        106,
+        26,
+        73
+      ],
+      "pantone": "222C",
+      "use": "Text; background; primary brand color"
+    }
   },
   "accent": {
-    "green":      { "hex": "#528F6C", "rgb": [82, 143, 108],  "pantone": "625C",  "use": "Accessible for titles and headers" },
-    "gold":       { "hex": "#DAB51A", "rgb": [218, 181, 26],  "pantone": "7752C", "use": "Accent" },
-    "terracotta": { "hex": "#A74F39", "rgb": [167, 79, 57],   "pantone": "7608C", "use": "Accessible for titles and headers (deep orange)" }
+    "green": {
+      "hex": "#528F6C",
+      "rgb": [
+        82,
+        143,
+        108
+      ],
+      "pantone": "625C",
+      "use": "Accessible for titles and headers"
+    },
+    "gold": {
+      "hex": "#DAB51A",
+      "rgb": [
+        218,
+        181,
+        26
+      ],
+      "pantone": "7752C",
+      "use": "Accent"
+    },
+    "terracotta": {
+      "hex": "#A74F39",
+      "rgb": [
+        167,
+        79,
+        57
+      ],
+      "pantone": "7608C",
+      "use": "Accessible for titles and headers (deep orange)"
+    }
   },
   "diverging": {
-    "sage":   { "hex": "#91CFA7", "rgb": [145, 207, 167], "pantone": "345C" },
-    "lime":   { "hex": "#DCE9A4", "rgb": [220, 233, 164], "pantone": "2281C" },
-    "yellow": { "hex": "#FFE587", "rgb": [255, 229, 135], "pantone": "1215C" },
-    "salmon": { "hex": "#FBB571", "rgb": [251, 181, 113], "pantone": "714C" },
-    "orange": { "hex": "#D77A32", "rgb": [215, 122, 50],  "pantone": "7413C" }
+    "sage": {
+      "hex": "#91CFA7",
+      "rgb": [
+        145,
+        207,
+        167
+      ],
+      "pantone": "345C"
+    },
+    "lime": {
+      "hex": "#DCE9A4",
+      "rgb": [
+        220,
+        233,
+        164
+      ],
+      "pantone": "2281C"
+    },
+    "yellow": {
+      "hex": "#FFE587",
+      "rgb": [
+        255,
+        229,
+        135
+      ],
+      "pantone": "1215C"
+    },
+    "salmon": {
+      "hex": "#FBB571",
+      "rgb": [
+        251,
+        181,
+        113
+      ],
+      "pantone": "714C"
+    },
+    "orange": {
+      "hex": "#D77A32",
+      "rgb": [
+        215,
+        122,
+        50
+      ],
+      "pantone": "7413C"
+    }
   },
-  "note": "The palette follows a diverging scheme (green to yellow to orange/red), like a choropleth map. Text is always set in black, white or mulberry."
+  "charts": {
+    "note": "Chart styles chosen by the CPUF crew, December 2026. Text is black or white only. A mark needs at least 3:1 contrast against its background.",
+    "styles": {
+      "mulberry-sage-yellow": {
+        "background": "#6A1A49",
+        "text": "#FFFFFF",
+        "series": [
+          "#91CFA7",
+          "#FFE587"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg"
+      },
+      "mulberry-lime-orange": {
+        "background": "#6A1A49",
+        "text": "#FFFFFF",
+        "series": [
+          "#DCE9A4",
+          "#D77A32"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg"
+      },
+      "black-sage-yellow": {
+        "background": "#000000",
+        "text": "#FFFFFF",
+        "series": [
+          "#91CFA7",
+          "#FFE587"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg"
+      },
+      "white-mulberry": {
+        "background": "#FFFFFF",
+        "text": "#000000",
+        "series": [
+          "#6A1A49",
+          "#91CFA7"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg"
+      }
+    },
+    "ramps": {
+      "brand": {
+        "stops": [
+          "#91CFA7",
+          "#DCE9A4",
+          "#FFE587",
+          "#FBB571",
+          "#D77A32"
+        ],
+        "zero": "#F1F5E1",
+        "use": "Sequential counts on white. Sage is low, orange is high."
+      },
+      "mulberry-tint": {
+        "stops": [
+          "#F6EAF1",
+          "#C98BB0",
+          "#6A1A49"
+        ],
+        "zero": "#FAF4F8",
+        "use": "Sequential counts on white, one hue. Reproduces in one color."
+      }
+    },
+    "heatmap-on-white": [
+      "brand",
+      "mulberry-tint"
+    ],
+    "heading": {
+      "family": "Bricolage Grotesque",
+      "weight": 700
+    },
+    "body": {
+      "family": "Inter",
+      "weight": 400
+    },
+    "logo-face": {
+      "family": "Unbounded",
+      "weight": 600,
+      "note": "The logo and wordmark only. Do not retype the logo."
+    },
+    "logo-rule": {
+      "white": "logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg",
+      "mulberry-or-black-or-any-dark": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg",
+      "light-palette-colors": "logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg",
+      "rule": "Full-color logo on white only. On any colored background use the one-color logo: white if white text has more contrast (mulberry, black), black if black text does (sage, lime, yellow, salmon, orange). House rule, stricter than the original guidelines.",
+      "initials-wordmark": "Not in use for now. Use the spelled-out logo."
+    }
+  }
 }

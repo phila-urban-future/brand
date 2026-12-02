@@ -1,4 +1,4 @@
-/* CPUF brand tokens. Text is always black, white or mulberry. */
+/* CPUF brand tokens. Text is black, white or mulberry on web pages; in charts it is black or white. */
 :root {
   --cpuf-white:      #FFFFFF;
   --cpuf-black:      #000000;
@@ -14,7 +14,10 @@
   --cpuf-salmon:     #FBB571;
   --cpuf-orange:     #D77A32;
 
-  /* Headings: Unbounded Semibold, optical kerning, tracking 0. */
-  --cpuf-font-heading: 'Unbounded', sans-serif;
-  --cpuf-heading-weight: 600;
+  /* Headings: Bricolage Grotesque Bold. Body: Inter. Unbounded is for the logo only. */
+  --cpuf-font-heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --cpuf-heading-weight: 700;
+  --cpuf-font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cpuf-font-logo: 'Unbounded', sans-serif;
 }
+/* Load the faces: https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap */

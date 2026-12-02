@@ -1,0 +1,158 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 560,
+  "height": 300,
+  "title": {
+    "text": "About one in five Council bills dies",
+    "subtitle": [
+      "Bills filed each year, 2016–2023, by outcome",
+      "Source: Philadelphia City Council (Legistar), via CPUF phl-council-data"
+    ]
+  },
+  "data": {
+    "values": [
+      {
+        "year": "2016",
+        "outcome": "Passed",
+        "count": 252,
+        "order": 0
+      },
+      {
+        "year": "2016",
+        "outcome": "Died",
+        "count": 83,
+        "order": 1
+      },
+      {
+        "year": "2017",
+        "outcome": "Passed",
+        "count": 287,
+        "order": 0
+      },
+      {
+        "year": "2017",
+        "outcome": "Died",
+        "count": 65,
+        "order": 1
+      },
+      {
+        "year": "2018",
+        "outcome": "Passed",
+        "count": 296,
+        "order": 0
+      },
+      {
+        "year": "2018",
+        "outcome": "Died",
+        "count": 67,
+        "order": 1
+      },
+      {
+        "year": "2019",
+        "outcome": "Passed",
+        "count": 271,
+        "order": 0
+      },
+      {
+        "year": "2019",
+        "outcome": "Died",
+        "count": 90,
+        "order": 1
+      },
+      {
+        "year": "2020",
+        "outcome": "Passed",
+        "count": 194,
+        "order": 0
+      },
+      {
+        "year": "2020",
+        "outcome": "Died",
+        "count": 67,
+        "order": 1
+      },
+      {
+        "year": "2021",
+        "outcome": "Passed",
+        "count": 222,
+        "order": 0
+      },
+      {
+        "year": "2021",
+        "outcome": "Died",
+        "count": 44,
+        "order": 1
+      },
+      {
+        "year": "2022",
+        "outcome": "Passed",
+        "count": 229,
+        "order": 0
+      },
+      {
+        "year": "2022",
+        "outcome": "Died",
+        "count": 56,
+        "order": 1
+      },
+      {
+        "year": "2023",
+        "outcome": "Passed",
+        "count": 231,
+        "order": 0
+      },
+      {
+        "year": "2023",
+        "outcome": "Died",
+        "count": 40,
+        "order": 1
+      }
+    ]
+  },
+  "mark": {
+    "type": "bar",
+    "width": {
+      "band": 0.62
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "labelExpr": "'’' + slice(datum.label, 2)"
+      }
+    },
+    "y": {
+      "field": "count",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          400
+        ]
+      },
+      "axis": {
+        "tickCount": 4
+      }
+    },
+    "color": {
+      "field": "outcome",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Passed",
+          "Died"
+        ]
+      }
+    },
+    "order": {
+      "field": "order",
+      "type": "quantitative",
+      "sort": "ascending"
+    }
+  }
+}
