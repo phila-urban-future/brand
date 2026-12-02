@@ -1,0 +1,371 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": 420,
+  "height": 300,
+  "title": {
+    "text": "Who says No, and when",
+    "subtitle": [
+      "No votes by member and year, the 10 members with the most.",
+      "Blank means no recorded votes. Source: Philadelphia City Council",
+      "(Legistar), via CPUF phl-council-data"
+    ]
+  },
+  "data": {
+    "values": [
+      {
+        "member": "O'Neill",
+        "year": "2016",
+        "nays": 14
+      },
+      {
+        "member": "O'Neill",
+        "year": "2017",
+        "nays": 8
+      },
+      {
+        "member": "O'Neill",
+        "year": "2018",
+        "nays": 14
+      },
+      {
+        "member": "O'Neill",
+        "year": "2019",
+        "nays": 1
+      },
+      {
+        "member": "O'Neill",
+        "year": "2020",
+        "nays": 9
+      },
+      {
+        "member": "O'Neill",
+        "year": "2021",
+        "nays": 2
+      },
+      {
+        "member": "O'Neill",
+        "year": "2022",
+        "nays": 5
+      },
+      {
+        "member": "O'Neill",
+        "year": "2023",
+        "nays": 5
+      },
+      {
+        "member": "O'Neill",
+        "year": "2024",
+        "nays": 4
+      },
+      {
+        "member": "O'Neill",
+        "year": "2025",
+        "nays": 2
+      },
+      {
+        "member": "Oh",
+        "year": "2016",
+        "nays": 11
+      },
+      {
+        "member": "Oh",
+        "year": "2017",
+        "nays": 11
+      },
+      {
+        "member": "Oh",
+        "year": "2018",
+        "nays": 13
+      },
+      {
+        "member": "Oh",
+        "year": "2019",
+        "nays": 2
+      },
+      {
+        "member": "Oh",
+        "year": "2020",
+        "nays": 4
+      },
+      {
+        "member": "Oh",
+        "year": "2021",
+        "nays": 6
+      },
+      {
+        "member": "Oh",
+        "year": "2022",
+        "nays": 9
+      },
+      {
+        "member": "Oh",
+        "year": "2023",
+        "nays": 0
+      },
+      {
+        "member": "Brooks",
+        "year": "2020",
+        "nays": 4
+      },
+      {
+        "member": "Brooks",
+        "year": "2021",
+        "nays": 3
+      },
+      {
+        "member": "Brooks",
+        "year": "2022",
+        "nays": 5
+      },
+      {
+        "member": "Brooks",
+        "year": "2023",
+        "nays": 1
+      },
+      {
+        "member": "Brooks",
+        "year": "2024",
+        "nays": 13
+      },
+      {
+        "member": "Brooks",
+        "year": "2025",
+        "nays": 17
+      },
+      {
+        "member": "Taubenberger",
+        "year": "2016",
+        "nays": 7
+      },
+      {
+        "member": "Taubenberger",
+        "year": "2017",
+        "nays": 7
+      },
+      {
+        "member": "Taubenberger",
+        "year": "2018",
+        "nays": 11
+      },
+      {
+        "member": "Taubenberger",
+        "year": "2019",
+        "nays": 0
+      },
+      {
+        "member": "Gauthier",
+        "year": "2020",
+        "nays": 1
+      },
+      {
+        "member": "Gauthier",
+        "year": "2021",
+        "nays": 2
+      },
+      {
+        "member": "Gauthier",
+        "year": "2022",
+        "nays": 4
+      },
+      {
+        "member": "Gauthier",
+        "year": "2023",
+        "nays": 1
+      },
+      {
+        "member": "Gauthier",
+        "year": "2024",
+        "nays": 12
+      },
+      {
+        "member": "Gauthier",
+        "year": "2025",
+        "nays": 0
+      },
+      {
+        "member": "Gym",
+        "year": "2016",
+        "nays": 1
+      },
+      {
+        "member": "Gym",
+        "year": "2017",
+        "nays": 2
+      },
+      {
+        "member": "Gym",
+        "year": "2018",
+        "nays": 3
+      },
+      {
+        "member": "Gym",
+        "year": "2019",
+        "nays": 3
+      },
+      {
+        "member": "Gym",
+        "year": "2020",
+        "nays": 2
+      },
+      {
+        "member": "Gym",
+        "year": "2021",
+        "nays": 3
+      },
+      {
+        "member": "Gym",
+        "year": "2022",
+        "nays": 4
+      },
+      {
+        "member": "Landau",
+        "year": "2024",
+        "nays": 13
+      },
+      {
+        "member": "Landau",
+        "year": "2025",
+        "nays": 4
+      },
+      {
+        "member": "O'Rourke",
+        "year": "2024",
+        "nays": 13
+      },
+      {
+        "member": "O'Rourke",
+        "year": "2025",
+        "nays": 4
+      },
+      {
+        "member": "Young",
+        "year": "2024",
+        "nays": 14
+      },
+      {
+        "member": "Young",
+        "year": "2025",
+        "nays": 3
+      },
+      {
+        "member": "Domb",
+        "year": "2016",
+        "nays": 1
+      },
+      {
+        "member": "Domb",
+        "year": "2017",
+        "nays": 3
+      },
+      {
+        "member": "Domb",
+        "year": "2018",
+        "nays": 4
+      },
+      {
+        "member": "Domb",
+        "year": "2019",
+        "nays": 0
+      },
+      {
+        "member": "Domb",
+        "year": "2020",
+        "nays": 0
+      },
+      {
+        "member": "Domb",
+        "year": "2021",
+        "nays": 0
+      },
+      {
+        "member": "Domb",
+        "year": "2022",
+        "nays": 2
+      }
+    ]
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "orient": "top",
+        "labelAngle": 0,
+        "grid": false,
+        "labelExpr": "'’' + slice(datum.label, 2)"
+      }
+    },
+    "y": {
+      "field": "member",
+      "type": "nominal",
+      "title": null,
+      "sort": [
+        "O'Neill",
+        "Oh",
+        "Brooks",
+        "Taubenberger",
+        "Gauthier",
+        "Gym",
+        "Landau",
+        "O'Rourke",
+        "Young",
+        "Domb"
+      ],
+      "axis": {
+        "grid": false,
+        "ticks": false,
+        "domain": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "color": {
+          "field": "nays",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              14
+            ],
+            "range": "ramp",
+            "clamp": true
+          },
+          "legend": null
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.nays > 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": 600
+      },
+      "encoding": {
+        "text": {
+          "field": "nays",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.nays >= 9",
+            "value": "#FFFFFF"
+          },
+          "value": "#000000"
+        }
+      }
+    }
+  ]
+}

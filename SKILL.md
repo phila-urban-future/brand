@@ -1,0 +1,67 @@
+---
+name: cpuf-brand
+description: Make on-brand charts, social graphics, report figures and pages for CPUF, the Center for Philadelphia's Urban Future. Use whenever someone asks for a CPUF chart, graphic, slide, page or document, or for anything that should carry the CPUF logo, colors or fonts.
+---
+
+# CPUF brand
+
+Everything needed is in this repo. Read the files named below instead of recreating anything from memory. Never redraw, retype or recolor the logo; use the files in `logos/`.
+
+## House rules (these are stricter than the original design guidelines)
+
+1. **Logo color.** The full-color logo is used on **white backgrounds only**. On any colored background use a one-color logo: **white** where white text has more contrast (mulberry, black), **black** where black text does (sage, lime, yellow, salmon, orange). Never put the full-color logo on mulberry, black or a photo.
+2. **Spelled-out logo.** Use the horizontal logo, which carries the full name. The CPUF initials wordmark is **not in use for now**.
+3. **Headings** are Bricolage Grotesque Bold. **Body** is Inter. Unbounded is the typeface of the logo only; do not set headings in it.
+4. **Text** on charts and graphics is black or white only. Pick whichever has more contrast with its background. Mulberry backgrounds use white text.
+5. **Series marks** (bars, lines, points) need at least 3:1 contrast against their background. Sequential ramps are exempt at the pale low end: label the values. On white, use only mulberry, green, orange and terracotta as series colors; sage, lime, yellow and gold are too light there.
+
+## Logo files
+
+| Background | File |
+|---|---|
+| White | `logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg` |
+| Mulberry, black, any dark color | `logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg` |
+| Sage, lime, yellow, salmon, orange | `logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg` |
+| Photo | one-color black or white, whichever has more contrast |
+
+Sizes: the horizontal logo is primary. Under 70px wide use the small-use vertical logo (`logos/04 Small Use`), never below 40px wide. The logomark alone only where the name is already visible nearby (an avatar next to the account name), never below 20px wide. Keep clear space around the logo.
+
+## Colors
+
+Tokens: `tokens/colors.json`, `tokens/brand.css`, `brand.yml`.
+White `#FFFFFF`, Black `#000000`, Mulberry `#6A1A49` (core). Green `#528F6C`, Gold `#DAB51A`, Terracotta `#A74F39` (accents; green and terracotta are accessible for headings). Diverging scale: Sage `#91CFA7`, Lime `#DCE9A4`, Yellow `#FFE587`, Salmon `#FBB571`, Orange `#D77A32`.
+
+## Chart styles the crew chose
+
+| Style | Background | Series | Logo |
+|---|---|---|---|
+| `mulberry-sage-yellow` | mulberry | sage, yellow | white one-color |
+| `mulberry-lime-orange` | mulberry | lime, orange | white one-color |
+| `black-sage-yellow` | black | sage, yellow | white one-color |
+| `white-mulberry` | white | mulberry, green | full-color |
+
+For counts on a white background (heat maps), use a sequential ramp: `brand` (sage, lime, yellow, salmon, orange, with a pale zero) or `mulberry-tint` (one hue). On dark backgrounds, do not use the ramps.
+
+Ready-made themes:
+- Vega-Lite: `charts/vega-lite/cpuf-<style>.json` (use as `config`). Files: `mulberry-sage-yellow`, `mulberry-lime-orange`, `black-sage-yellow`, `white-brand-ramp`, `white-mulberry-tint`.
+- matplotlib: `charts/matplotlib/cpuf_mpl.py` and the `.mplstyle` files.
+- ggplot2: `charts/ggplot/theme_cpuf.R`.
+- D3 or hand-built SVG: `charts/js/cpuf-charts.js`.
+- Working examples: `examples/vega-lite/` with rendered PNGs in `examples/png/`.
+
+## Making a chart
+
+1. Pick the style by where it will appear: mulberry or black field for social posts and slides, white for reports and the website.
+2. Apply the theme file for the tool. Do not hand-pick colors.
+3. Put the headline first, in plain words that state the finding. Subtitle says what is counted and over what years. Source line at the bottom.
+4. Label values directly where possible. Never rely on color alone.
+5. Put the chart in a frame from `templates/` (`social-square-1080-mulberry.svg`, `social-landscape-1600x900-black.svg`, `report-figure-1600x900-white.svg`). The frames already carry the correct logo for their background.
+6. Check the logo against the rule above before delivering.
+
+## Do not
+
+- Use the full-color logo on anything but white.
+- Use the CPUF initials wordmark (for now).
+- Set headings in Unbounded, or invent new brand colors or tints beyond the two ramps.
+- Put text in a color other than black or white on a chart.
+- Stretch, recolor, outline or add effects to the logo.

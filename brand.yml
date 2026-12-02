@@ -1,0 +1,71 @@
+# CPUF brand, in the open brand.yml format (https://posit-dev.github.io/brand-yml/).
+# Quarto, Shiny and other tools read this file directly.
+meta:
+  name:
+    full: Center for Philadelphia's Urban Future
+    short: CPUF
+  link:
+    home: https://cpuf.org
+    github: https://github.com/phila-urban-future
+
+logo:
+  images:
+    horizontal: logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg
+    horizontal-on-dark: logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg
+    horizontal-one-color-black: logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg
+    mark: logos/03 Logomark + Extended/01 Logomark/01 Digital/01 Full-Colour/CPUF_Logomark_Color.svg
+  # House rule: full-color logo on white only. On colored backgrounds use horizontal-on-dark (white)
+  # or horizontal-one-color-black, whichever has more contrast. The CPUF initials wordmark is not in use for now.
+  # Under 70px wide use the small-use logo; never below 40px wide.
+  small: mark
+  medium: horizontal
+  large: horizontal
+
+color:
+  palette:
+    white: "#FFFFFF"
+    black: "#000000"
+    mulberry: "#6A1A49"
+    green: "#528F6C"
+    gold: "#DAB51A"
+    terracotta: "#A74F39"
+    sage: "#91CFA7"
+    lime: "#DCE9A4"
+    yellow: "#FFE587"
+    salmon: "#FBB571"
+    orange: "#D77A32"
+  foreground: black
+  background: white
+  primary: mulberry
+  secondary: green
+  success: green
+  warning: gold
+  danger: terracotta
+  light: white
+  dark: black
+
+typography:
+  fonts:
+    - family: Bricolage Grotesque
+      source: google
+      weight: [500, 600, 700, 800]
+      style: normal
+    - family: Inter
+      source: google
+      weight: [400, 500, 600]
+      style: normal
+    - family: Unbounded
+      source: google
+      weight: [600]
+      style: normal
+  base:
+    family: Inter
+    weight: 400
+    line-height: 1.55
+  headings:
+    family: Bricolage Grotesque
+    weight: 700
+    line-height: 1.15
+    color: mulberry
+  link:
+    color: mulberry

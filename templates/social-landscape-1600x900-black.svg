@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900">
+  <!-- CPUF frame template, 1600x900. Replace TITLE, SUBTITLE and SOURCE; put the chart in the #chart-area group.
+       Background #000000, text #FFFFFF. Logo: CPUF_Horizontal_WhiteFill.svg. House rule: full-color logo on white only;
+       one-color white on mulberry or black; one-color black on light colors. Fonts: Bricolage Grotesque Bold, Inter. -->
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&amp;family=Inter:wght@400;600&amp;display=swap");
+    .title { font: 700 83px 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif; fill: #FFFFFF; }
+    .sub   { font: 400 32px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+    .src   { font: 400 22px 'Inter', system-ui, sans-serif; fill: #FFFFFF; }
+  </style>
+  <rect width="1600" height="900" fill="#000000"/>
+  <text class="title" x="80" y="163">TITLE LINE ONE</text>
+  <text class="title" x="80" y="254">TITLE LINE TWO</text>
+  <text class="sub" x="80" y="318">SUBTITLE</text>
+  <g id="chart-area"><rect x="80" y="270" width="1440" height="408" fill="none" stroke="#FFFFFF" stroke-opacity="0.3" stroke-dasharray="6 8"/></g>
+  <line x1="80" x2="1520" y1="702" y2="702" stroke="#FFFFFF" stroke-opacity="0.35"/>
+  <text class="src" x="80" y="812">Source: ...</text>
+  <image href="../logos/02%20Horizontal%20Logo/01%20Digital/02%20White/CPUF_Horizontal_WhiteFill.svg" xlink:href="../logos/02%20Horizontal%20Logo/01%20Digital/02%20White/CPUF_Horizontal_WhiteFill.svg" x="1260" y="726" width="260" height="94"/>
+</svg>
