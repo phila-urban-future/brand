@@ -117,6 +117,10 @@
   .ptile .pbar { display: block; width: 48px; height: 7px; }
   .ptile .pname { font-weight: 600; font-size: 13.5px; margin-top: auto; }
   .ptile .pmeta { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .ptile.split { padding: 0; min-height: 132px; color: #000; background: var(--white); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 78px auto auto; gap: 0; }
+  .ptile.split .sa, .ptile.split .sb { display: block; grid-row: 1; }
+  .ptile.split .pname, .ptile.split .pmeta { grid-column: 1 / -1; padding: 0 12px; margin: 0; }
+  .ptile.split .pname { padding-top: 10px; } .ptile.split .pmeta { padding-bottom: 10px; color: #000; }
   footer { padding-block: 36px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); }
 </style>
 </head>
@@ -215,6 +219,17 @@
   <div class="pairs">
     <div class="ptile" style="background:#DCE9A4;color:#000000"><span class="paa" style="color:#A74F39">Aa</span><span class="pbar" style="background:#A74F39"></span><span class="pname">Terracotta on Lime</span><span class="pmeta">4.2:1 · Large only</span></div>
   </div>
+  <h3 class="pgroup">Side by side</h3>
+  <p class="note" style="margin-bottom:12px">For chart series and adjacent blocks. Each pair stays apart in lightness and under color-blindness simulation.</p>
+  <div class="pairs">
+    <div class="ptile split"><span class="sa" style="background:#6A1A49"></span><span class="sb" style="background:#DCE9A4"></span><span class="pname">Mulberry + Lime</span><span class="pmeta">8.7:1 lightness · Δ73</span></div>
+    <div class="ptile split"><span class="sa" style="background:#DAB51A"></span><span class="sb" style="background:#DCE9A4"></span><span class="pname">Gold + Lime</span><span class="pmeta">1.5:1 lightness · Δ32</span></div>
+    <div class="ptile split"><span class="sa" style="background:#6A1A49"></span><span class="sb" style="background:#DAB51A"></span><span class="pname">Mulberry + Gold</span><span class="pmeta">5.7:1 lightness · Δ52</span></div>
+    <div class="ptile split"><span class="sa" style="background:#6A1A49"></span><span class="sb" style="background:#528F6C"></span><span class="pname">Mulberry + Green</span><span class="pmeta">3.0:1 lightness · Δ31</span></div>
+    <div class="ptile split"><span class="sa" style="background:#000000"></span><span class="sb" style="background:#6A1A49"></span><span class="pname">Black + Mulberry</span><span class="pmeta">1.9:1 lightness · Δ27</span></div>
+  </div>
+  <p class="note">Gold + Lime: Only 1.5:1 apart in lightness: add direct labels or a thin outline so the two stay separate in grayscale and print.</p>
+  <p class="note">Black + Mulberry: Both are dark: use on white or a light field, not on mulberry, black or other dark colors.</p>
 </div></section>
 
 <section id="type"><div class="wrap">

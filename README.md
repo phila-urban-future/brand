@@ -100,6 +100,18 @@ Color-on-color combinations the crew picked by eye in December 2026, with their 
 | Salmon | Terracotta | 3.1:1 | Large only |
 | Lime | Terracotta | 4.2:1 | Large only |
 
+### Side by side
+
+Pairs the crew picked for use next to each other, such as chart series or adjacent blocks. Each keeps at least 1.5:1 in lightness and a color-blind difference of 20 or more.
+
+| Pair | Lightness | Color-blind ΔE | Note |
+|---|---|---|---|
+| Mulberry + Lime | 8.7:1 | 73 |  |
+| Gold + Lime | 1.5:1 | 32 | Only 1.5:1 apart in lightness: add direct labels or a thin outline so the two stay separate in grayscale and print. |
+| Mulberry + Gold | 5.7:1 | 52 |  |
+| Mulberry + Green | 3.0:1 | 31 |  |
+| Black + Mulberry | 1.9:1 | 27 | Both are dark: use on white or a light field, not on mulberry, black or other dark colors. |
+
 Two picks have a stronger alternative for small text: black on green (5.5:1) and black on orange (6.7:1).
 
 ## Charts

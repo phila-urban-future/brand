@@ -47,6 +47,8 @@ Prefer these color-on-color combinations; they are in `tokens/pairings.json` wit
 | Salmon | Mulberry, Terracotta (large only) |
 | Lime | Terracotta (large only) |
 
+Pairs the crew picked for use side by side (chart series, adjacent blocks): Mulberry + Lime; Gold + Lime (Only 1.5:1 apart in lightness: add direct labels or a thin outline so the two stay separate in grayscale and print.); Mulberry + Gold; Mulberry + Green; Black + Mulberry (Both are dark: use on white or a light field, not on mulberry, black or other dark colors.). Other pairs need at least 1.5:1 lightness difference and to stay distinct in color-blindness simulation.
+
 ## Chart styles the crew chose
 
 | Style | Background | Series | Logo |
