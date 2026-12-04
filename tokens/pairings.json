@@ -1,0 +1,208 @@
+{
+  "$comment": "Pairings the CPUF crew picked by eye, December 2026. 'foreground on background': a heading, line or chart mark in the foreground color on the background color. Body text stays black or white (whichever has more contrast). tier 'strong' = 4.5:1 or better; 'large' = 3:1 to 4.5:1, so large headings, lines and chart marks only. side_by_side: pairs the crew picked for use next to each other, as chart series or adjacent blocks. Each keeps at least 1.5:1 lightness difference and a color-blind difference (CIELAB) of 20 or more.",
+  "pairings": [
+    {
+      "background": "mulberry",
+      "foreground": "white",
+      "ratio": 11.3,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "mulberry",
+      "foreground": "yellow",
+      "ratio": 9.1,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "mulberry",
+      "foreground": "salmon",
+      "ratio": 6.4,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "mulberry",
+      "foreground": "sage",
+      "ratio": 6.3,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "mulberry",
+      "foreground": "gold",
+      "ratio": 5.7,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "black",
+      "foreground": "white",
+      "ratio": 21.0,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "black",
+      "foreground": "lime",
+      "ratio": 16.2,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "black",
+      "foreground": "sage",
+      "ratio": 11.7,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "black",
+      "foreground": "orange",
+      "ratio": 6.7,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "terracotta",
+      "foreground": "white",
+      "ratio": 5.5,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "terracotta",
+      "foreground": "yellow",
+      "ratio": 4.4,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "terracotta",
+      "foreground": "salmon",
+      "ratio": 3.1,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "green",
+      "foreground": "white",
+      "ratio": 3.8,
+      "tier": "large",
+      "note": "Black has more contrast on green (5.5:1). Use black for small text."
+    },
+    {
+      "background": "green",
+      "foreground": "yellow",
+      "ratio": 3.1,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "orange",
+      "foreground": "white",
+      "ratio": 3.1,
+      "tier": "large",
+      "note": "Black has more contrast on orange (6.7:1). Use black for small text."
+    },
+    {
+      "background": "yellow",
+      "foreground": "black",
+      "ratio": 16.8,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "yellow",
+      "foreground": "mulberry",
+      "ratio": 9.1,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "yellow",
+      "foreground": "terracotta",
+      "ratio": 4.4,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "yellow",
+      "foreground": "green",
+      "ratio": 3.1,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "gold",
+      "foreground": "black",
+      "ratio": 10.6,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "salmon",
+      "foreground": "mulberry",
+      "ratio": 6.4,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "background": "salmon",
+      "foreground": "terracotta",
+      "ratio": 3.1,
+      "tier": "large",
+      "note": null
+    },
+    {
+      "background": "lime",
+      "foreground": "terracotta",
+      "ratio": 4.2,
+      "tier": "large",
+      "note": null
+    }
+  ],
+  "side_by_side": [
+    {
+      "a": "mulberry",
+      "b": "lime",
+      "lightness_ratio": 8.7,
+      "color_blind_delta_e": 73,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "a": "gold",
+      "b": "lime",
+      "lightness_ratio": 1.5,
+      "color_blind_delta_e": 32,
+      "tier": "ok",
+      "note": "Only 1.5:1 apart in lightness: add direct labels or a thin outline so the two stay separate in grayscale and print."
+    },
+    {
+      "a": "mulberry",
+      "b": "gold",
+      "lightness_ratio": 5.7,
+      "color_blind_delta_e": 52,
+      "tier": "strong",
+      "note": null
+    },
+    {
+      "a": "mulberry",
+      "b": "green",
+      "lightness_ratio": 3.0,
+      "color_blind_delta_e": 31,
+      "tier": "ok",
+      "note": null
+    },
+    {
+      "a": "black",
+      "b": "mulberry",
+      "lightness_ratio": 1.9,
+      "color_blind_delta_e": 27,
+      "tier": "ok",
+      "note": "Both are dark: use on white or a light field, not on mulberry, black or other dark colors."
+    }
+  ]
+}

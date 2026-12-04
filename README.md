@@ -18,8 +18,10 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `tokens/` | `colors.json` and `brand.css`, including the chart styles and color ramps |
 | `brand.yml` | The same brand in the open [brand.yml](https://posit-dev.github.io/brand-yml/) format, read by Quarto, Shiny and similar tools |
 | `charts/` | Ready-made chart themes for Vega-Lite, matplotlib, ggplot2 and D3 |
+| `assets/` | Profile pictures, LinkedIn banner, social and link-preview cards, favicons and an email signature, ready to upload |
 | `templates/` | SVG frames for social posts and report figures, with the right logo already placed |
 | `examples/` | Example charts built with the themes, with rendered PNGs |
+| `index.html` | A one-page front door: pick a background and see the right logo, copy colors, see approved pairings. Works as a GitHub Pages site |
 | `SKILL.md` | The rules in a form an AI assistant can load before making anything for CPUF |
 
 ## House rules for the logo
@@ -67,6 +69,50 @@ Text on pages is black, white or mulberry; text on charts is black or white. Gre
 
 Load the web fonts with
 `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap`
+
+## Approved pairings
+
+Color-on-color combinations the crew picked by eye in December 2026, with their contrast. "Foreground on background" means a heading, line or chart mark in the foreground color on the background color. **Strong** is 4.5:1 or better. **Large only** is 3:1 to 4.5:1: headings, lines and chart marks, never small text. Body text stays black or white, whichever has more contrast. Data: `tokens/pairings.json`.
+
+| On this background | Use this color | Contrast | Tier |
+|---|---|---|---|
+| Mulberry | White | 11.3:1 | Strong |
+| Mulberry | Yellow | 9.1:1 | Strong |
+| Mulberry | Salmon | 6.4:1 | Strong |
+| Mulberry | Sage | 6.3:1 | Strong |
+| Mulberry | Gold | 5.7:1 | Strong |
+| Black | White | 21.0:1 | Strong |
+| Black | Lime | 16.2:1 | Strong |
+| Black | Sage | 11.7:1 | Strong |
+| Black | Orange | 6.7:1 | Strong |
+| Terracotta | White | 5.5:1 | Strong |
+| Terracotta | Yellow | 4.4:1 | Large only |
+| Terracotta | Salmon | 3.1:1 | Large only |
+| Green | White | 3.8:1 | Large only |
+| Green | Yellow | 3.1:1 | Large only |
+| Orange | White | 3.1:1 | Large only |
+| Yellow | Black | 16.8:1 | Strong |
+| Yellow | Mulberry | 9.1:1 | Strong |
+| Yellow | Terracotta | 4.4:1 | Large only |
+| Yellow | Green | 3.1:1 | Large only |
+| Gold | Black | 10.6:1 | Strong |
+| Salmon | Mulberry | 6.4:1 | Strong |
+| Salmon | Terracotta | 3.1:1 | Large only |
+| Lime | Terracotta | 4.2:1 | Large only |
+
+### Side by side
+
+Pairs the crew picked for use next to each other, such as chart series or adjacent blocks. Each keeps at least 1.5:1 in lightness and a color-blind difference of 20 or more.
+
+| Pair | Lightness | Color-blind ΔE | Note |
+|---|---|---|---|
+| Mulberry + Lime | 8.7:1 | 73 |  |
+| Gold + Lime | 1.5:1 | 32 | Only 1.5:1 apart in lightness: add direct labels or a thin outline so the two stay separate in grayscale and print. |
+| Mulberry + Gold | 5.7:1 | 52 |  |
+| Mulberry + Green | 3.0:1 | 31 |  |
+| Black + Mulberry | 1.9:1 | 27 | Both are dark: use on white or a light field, not on mulberry, black or other dark colors. |
+
+Two picks have a stronger alternative for small text: black on green (5.5:1) and black on orange (6.7:1).
 
 ## Charts
 
