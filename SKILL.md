@@ -31,6 +31,22 @@ Sizes: the horizontal logo is primary. Under 70px wide use the small-use vertica
 Tokens: `tokens/colors.json`, `tokens/brand.css`, `brand.yml`.
 White `#FFFFFF`, Black `#000000`, Mulberry `#6A1A49` (core). Green `#528F6C`, Gold `#DAB51A`, Terracotta `#A74F39` (accents; green and terracotta are accessible for headings). Diverging scale: Sage `#91CFA7`, Lime `#DCE9A4`, Yellow `#FFE587`, Salmon `#FBB571`, Orange `#D77A32`.
 
+## Approved pairings
+
+Prefer these color-on-color combinations; they are in `tokens/pairings.json` with contrast ratios. "Strong" (4.5:1 or better) suits headings, lines, marks and larger text; "Large only" (3:1 to 4.5:1) is for large headings, lines and chart marks. Body text stays black or white. Do not combine colors that are not listed without checking they reach 3:1.
+
+| Background | Foreground colors the crew chose |
+|---|---|
+| Mulberry | White, Yellow, Salmon, Sage, Gold |
+| Black | White, Lime, Sage, Orange |
+| Terracotta | White, Yellow (large only), Salmon (large only) |
+| Green | White (large only), Yellow (large only) |
+| Orange | White (large only) |
+| Yellow | Black, Mulberry, Terracotta (large only), Green (large only) |
+| Gold | Black |
+| Salmon | Mulberry, Terracotta (large only) |
+| Lime | Terracotta (large only) |
+
 ## Chart styles the crew chose
 
 | Style | Background | Series | Logo |
