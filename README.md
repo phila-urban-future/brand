@@ -14,6 +14,7 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `logos/04 Small Use` | The vertical logo built for small sizes |
 | `logos/05 Wordmark` | Full-name wordmark. The initials wordmark is not in use for now (its files stay in `02 Initials`). |
 | `logos/06 Starter Kit` | The common PNGs, sorted by color |
+| `fonts/Bricolage Grotesque`, `fonts/Inter` | The heading and body fonts, with their licenses, for installing or offline use (see `fonts/README.md`) |
 | `fonts/Unbounded` | Unbounded, the typeface of the logo (SIL Open Font License; see `fonts/README.md`) |
 | `tokens/` | `colors.json` and `brand.css`, including the chart styles and color ramps |
 | `brand.yml` | The same brand in the open [brand.yml](https://posit-dev.github.io/brand-yml/) format, read by Quarto, Shiny and similar tools |
