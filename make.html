@@ -304,8 +304,8 @@
     var ar = svg.vw / svg.vh, lw, lh;
     var minW = s.logo === 'mark' ? 20 : 40;
     if (wide) {
-      lh = H * ({ s: 0.34, m: 0.5, l: 0.66 }[s.size]); lw = lh * ar;
-      if (lw > W * 0.42) { lw = W * 0.42; lh = lw / ar; }
+      lh = H * ({ s: 0.3, m: 0.4, l: 0.54 }[s.size]); lw = lh * ar;
+      if (lw > W * 0.34) { lw = W * 0.34; lh = lw / ar; }
     } else {
       lw = W * ({ s: 0.2, m: 0.29, l: 0.42 }[s.size]); lh = lw / ar;
       var cap = H * 0.3; if (lh > cap) { lh = cap; lw = lh * ar; }
@@ -316,13 +316,18 @@
     var smallPx = Math.max(14, Math.round(0.024 * mn)), gap = Math.round(margin * 0.55);
 
     if (wide) {
-      out.logo.x = margin; out.logo.y = (H - lh) / 2;
-      var x0 = margin + lw + margin * 1.1, tw = W - margin - x0;
+      // Long formats: the logo sits tight in a corner (upper left, or lower right) with a small even buffer;
+      // the headline takes the opposite side so the two make a diagonal.
+      var buf = Math.max(16, Math.round(0.1 * H)), side = Math.max(buf, Math.round(0.022 * W)), ul = s.pos === 'top';
+      out.logo.x = ul ? buf : W - buf - lw; out.logo.y = ul ? buf : H - buf - lh;
+      var x0, tw;
+      if (ul) { x0 = Math.max(buf + lw + side * 1.4, W * 0.36); tw = W - side - x0; } else { x0 = side; tw = W - buf - lw - side * 2.2; }
       if (headline && tw > 180) {
         var px = Math.round(H * 0.3), lines;
-        for (; px >= 16; px -= 2) { setFont(mctx, hf.weight, px, hf.family); lines = wrap(mctx, headline.replace(/\n/g, ' '), tw); if (lines.length <= 2 && lines.length * px * hf.lh <= H - margin) break; }
-        var bh = lines.length * px * hf.lh, y = (H - bh) / 2 + px * 0.82;
-        lines.forEach(function (l, i) { out.lines.push({ t: l, x: x0, y: y + i * px * hf.lh, px: px, role: 'h', color: hcol }); });
+        for (; px >= 16; px -= 2) { setFont(mctx, hf.weight, px, hf.family); lines = wrap(mctx, headline.replace(/\n/g, ' '), tw); if (lines.length <= 2 && lines.length * px * hf.lh <= H - 2 * buf) break; }
+        var bh = lines.length * px * hf.lh;
+        var yt = ul ? H - buf - bh : buf; // upper-left logo: text drops to the lower right; lower-right logo: text rises to the upper left
+        lines.forEach(function (l, i) { out.lines.push({ t: l, x: x0, y: yt + i * px * hf.lh + px * 0.82, px: px, role: 'h', color: hcol }); });
       }
     } else {
       var availTop = margin + safeT, availBottom = H - margin - safeB, top = s.pos === 'top';
@@ -410,6 +415,7 @@
     b.addEventListener('click', onclick); parent.appendChild(b); return b;
   }
 
+  function isWide() { var f = FORMATS.filter(function (x) { return x.id === st.fmt; })[0]; return f.w / f.h >= 2.5; }
   function buildFormats() {
     var host = $('formats'); host.innerHTML = '';
     var groups = []; FORMATS.forEach(function (f) { if (groups.indexOf(f.platform) < 0) groups.push(f.platform); });
@@ -446,7 +452,7 @@
       b.addEventListener('click', function () { st.logo = l.id; sync(); }); host.appendChild(b);
     });
     var pos = $('pos'); pos.innerHTML = '';
-    [['top', 'Top left'], ['bottom', 'Bottom left']].forEach(function (p) { btn(pos, 'opt', p[1], st.pos === p[0], function () { st.pos = p[0]; sync(); }); });
+    (isWide() ? [['top', 'Upper left'], ['bottom', 'Lower right']] : [['top', 'Top left'], ['bottom', 'Bottom left']]).forEach(function (p) { btn(pos, 'opt', p[1], st.pos === p[0], function () { st.pos = p[0]; sync(); }); });
     var size = $('size'); size.innerHTML = '';
     [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']].forEach(function (p) { btn(size, 'opt', p[1], st.size === p[0], function () { st.size = p[0]; sync(); }); });
   }
