@@ -105,6 +105,17 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--black); color: var(--white); padding: 10px 18px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
   .toast.on { opacity: 1; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Phones: the preview sits below every option, so a small live thumbnail floats in the corner. Tap it to jump to the preview and downloads. */
+  .mini { display: none; }
+  @media (max-width: 980px) {
+    .mini { display: block; position: fixed; right: 12px; bottom: 12px; z-index: 30; padding: 0; background: var(--white); border: 2px solid var(--mulberry); box-shadow: 0 2px 10px rgba(0,0,0,.3); cursor: pointer; }
+    .mini.off { display: none; }
+    .mini canvas { display: block; width: 92px; height: auto; max-height: 130px; object-fit: contain; }
+    .bar { position: static; }
+    html { scroll-padding-top: 12px; }
+    .mini span { display: block; background: var(--mulberry); color: var(--white); font: 600 11px/1 var(--body); padding: 4px 0; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -179,6 +190,7 @@
 </div></section>
 </main>
 <footer><div class="wrap">Questions about the brand: <a href="mailto:info@cpuf.org">info@cpuf.org</a> · <a href="https://github.com/phila-urban-future/brand">Source on GitHub</a></div></footer>
+<button class="mini" id="mini" type="button" aria-label="Jump to your graphic and the download buttons"><canvas id="cvm" aria-hidden="true"></canvas><span>Preview ↓</span></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -492,7 +504,7 @@
       if (my !== token) return;
       mapImg = r[4]; mapSvgText = r[3] ? r[3].text : '';
       var L = compute({ fmt: st.fmt, bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, headline: $('headline').value, sub: $('sub').value, small: $('small').value, mapPos: st.mapPos }, r[0], r[3] ? r[3].vw / r[3].vh : 1);
-      draw($('cv'), L, r[1], 1); current = { L: L, svg: r[0], img: r[1], file: file, variant: v, mapAr: r[3] ? r[3].vw / r[3].vh : 1 }; writeHash();
+      draw($('cv'), L, r[1], 1); updateMini(); current = { L: L, svg: r[0], img: r[1], file: file, variant: v, mapAr: r[3] ? r[3].vw / r[3].vh : 1 }; writeHash();
       var f = L.fmt;
       $('pmeta').innerHTML = '<b>' + f.platform + ' · ' + f.name + '</b> · ' + f.w + ' × ' + f.h + ' px. ' + f.note;
       var vn = { color: 'full-color logo', white: 'one-color white logo', black: 'one-color black logo' }[v];
@@ -628,6 +640,19 @@
       host.appendChild(g);
     });
   }
+
+
+  /* ---------- phone thumbnail ---------- */
+  function updateMini() {
+    var src = $('cv'), m = $('cvm'); if (!src.width) return;
+    var w = 184, h = Math.round(w * src.height / src.width); m.width = w; m.height = h;
+    m.getContext('2d').drawImage(src, 0, 0, w, h);
+  }
+  (function () {
+    var mini = $('mini'), pv = document.querySelector('.preview');
+    mini.addEventListener('click', function () { pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { mini.classList.toggle('off', es[0].isIntersecting); }, { threshold: 0.25 }).observe(pv);
+  })();
 
   /* ---------- start ---------- */
   fetch('tokens/pairings.json').then(function (r) { return r.json(); }).then(function (d) {
