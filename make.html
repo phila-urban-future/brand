@@ -68,7 +68,7 @@
   .lt:hover { border-color: var(--ink); }
   .lt[aria-pressed="true"] { border-color: var(--mulberry); box-shadow: inset 0 0 0 1.5px var(--mulberry); }
   .lt .th { height: 76px; display: grid; place-items: center; padding: 10px; }
-  .lt .th img { max-height: 100%; max-width: 100%; width: auto; height: auto; }
+  .lt .th img { max-height: 54px; max-width: 100%; width: auto; height: auto; }
   .lt .tx { padding: 7px 9px 9px; font-size: 13px; line-height: 1.25; }
   .lt .tx small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
 
@@ -160,8 +160,14 @@
     <div class="actions">
       <button class="btn" id="dlpng" type="button">Download PNG</button>
       <button class="btn alt" id="dlsvg" type="button">Download SVG</button>
+      <button class="btn alt" id="dlzip" type="button">All sizes (zip)</button>
+      <button class="btn alt" id="copylink" type="button">Copy link</button>
     </div>
-    <p class="pmeta" style="margin-top:8px"><small>The SVG keeps the logo as vector art. Its text uses Bricolage Grotesque, Unbounded and Inter, so install those fonts (see the <a href="./#type">kit</a>) before opening it in a design app.</small></p>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn alt" id="logosvg" type="button">Just the logo (SVG)</button>
+      <button class="btn alt" id="logopng" type="button">Just the logo (PNG, clear background)</button>
+    </div>
+    <p class="pmeta" style="margin-top:8px"><small>PNG is ready to post anywhere. &ldquo;All sizes&rdquo; makes this same design for every platform size above (not the profile picture). &ldquo;Copy link&rdquo; saves your choices and words in a web address you can send. The SVG keeps the logo as vector art. Its text uses Bricolage Grotesque, Unbounded and Inter, so install those fonts (see the <a href="./#type">kit</a>) before opening it in a design app.</small></p>
   </div>
 </div>
 
@@ -486,7 +492,7 @@
       if (my !== token) return;
       mapImg = r[4]; mapSvgText = r[3] ? r[3].text : '';
       var L = compute({ fmt: st.fmt, bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, headline: $('headline').value, sub: $('sub').value, small: $('small').value, mapPos: st.mapPos }, r[0], r[3] ? r[3].vw / r[3].vh : 1);
-      draw($('cv'), L, r[1], 1); current = { L: L, svg: r[0] };
+      draw($('cv'), L, r[1], 1); current = { L: L, svg: r[0], img: r[1], file: file, variant: v, mapAr: r[3] ? r[3].vw / r[3].vh : 1 }; writeHash();
       var f = L.fmt;
       $('pmeta').innerHTML = '<b>' + f.platform + ' · ' + f.name + '</b> · ' + f.w + ' × ' + f.h + ' px. ' + f.note;
       var vn = { color: 'full-color logo', white: 'one-color white logo', black: 'one-color black logo' }[v];
@@ -514,6 +520,89 @@
     save(new Blob([toSvg(current.L, current.svg)], { type: 'image/svg+xml' }), fname('svg')); toast('Downloaded ' + fname('svg'));
   });
   ['headline', 'sub', 'small'].forEach(function (id) { $(id).addEventListener('input', render); });
+
+  /* ---------- just the logo ---------- */
+  function logoName(ext) { return 'cpuf-logo-' + st.logo + '-' + (current ? current.variant : 'color') + '.' + ext; }
+  $('logosvg').addEventListener('click', function () {
+    if (!current) return;
+    save(new Blob([current.svg.text], { type: 'image/svg+xml' }), logoName('svg')); toast('Downloaded ' + logoName('svg'));
+  });
+  $('logopng').addEventListener('click', function () {
+    if (!current) return;
+    var w = 2400, h = Math.round(w * current.svg.vh / current.svg.vw), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(current.img, 0, 0, w, h);
+    cv.toBlob(function (b) { save(b, logoName('png')); toast('Downloaded ' + logoName('png')); }, 'image/png');
+  });
+
+  /* ---------- shareable link ---------- */
+  var KEYS = ['fmt', 'bg', 'logo', 'pos', 'size', 'hfont', 'hcolor', 'map', 'mapPos'];
+  function writeHash() {
+    var p = new URLSearchParams();
+    KEYS.forEach(function (k) { p.set(k, st[k]); });
+    p.set('h', $('headline').value); p.set('s', $('sub').value); p.set('t', $('small').value);
+    try { history.replaceState(null, '', '#' + p.toString()); } catch (e) {}
+  }
+  function readHash() {
+    if (location.hash.length < 2) return;
+    var p = new URLSearchParams(location.hash.slice(1));
+    var ok = {
+      fmt: function (v) { return FORMATS.some(function (f) { return f.id === v; }); },
+      bg: function (v) { return !!byId[v]; }, logo: function (v) { return !!logoById[v]; }, hfont: function (v) { return !!fontById[v]; },
+      pos: function (v) { return v === 'top' || v === 'bottom'; }, size: function (v) { return v === 's' || v === 'm' || v === 'l'; },
+      map: function (v) { return v === 'on' || v === 'off'; }, mapPos: function (v) { return ['auto', 'tr', 'br', 'center'].indexOf(v) >= 0; },
+      hcolor: function (v) { return v === 'default' || (byId[v] && (PAIRS[st.bg] || []).some(function (q) { return q.fg === v; })); }
+    };
+    ['fmt', 'bg', 'logo', 'hfont', 'pos', 'size', 'map', 'mapPos', 'hcolor'].forEach(function (k) { var v = p.get(k); if (v !== null && ok[k](v)) st[k] = v; });
+    if (p.has('h')) $('headline').value = p.get('h').slice(0, 300);
+    if (p.has('s')) $('sub').value = p.get('s').slice(0, 400);
+    if (p.has('t')) $('small').value = p.get('t').slice(0, 200);
+  }
+  $('copylink').addEventListener('click', function () {
+    writeHash();
+    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { toast('Link copied'); }, function () { toast('Copy the address from the address bar'); });
+  });
+
+  /* ---------- all sizes (zip) ---------- */
+  var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function makeZip(files) { // files: [{name, data:Uint8Array}], stored (no compression); PNGs are already compressed
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true);
+      h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, nm, f.data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+      c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true);
+      c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      central.push(c.buffer, nm);
+      off += 30 + nm.length + f.data.length;
+    });
+    var csize = central.reduce(function (a, b) { return a + b.byteLength; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
+  }
+  $('dlzip').addEventListener('click', function () {
+    if (!current) return;
+    var b = $('dlzip'), old = b.textContent; b.disabled = true; b.textContent = 'Making files…';
+    var base = { bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, mapPos: st.mapPos, headline: $('headline').value, sub: $('sub').value, small: $('small').value };
+    var list = FORMATS.filter(function (f) { return f.id !== 'avatar'; }), files = [], cur = current;
+    var chain = Promise.resolve();
+    list.forEach(function (f) {
+      chain = chain.then(function () {
+        var o = {}; for (var k in base) o[k] = base[k]; o.fmt = f.id;
+        var L = compute(o, cur.svg, cur.mapAr), cv = document.createElement('canvas'); draw(cv, L, cur.img, 1);
+        return new Promise(function (res) { cv.toBlob(res, 'image/png'); }).then(function (bl) { return bl.arrayBuffer(); }).then(function (ab) {
+          files.push({ name: 'cpuf-' + f.id + '-' + st.bg + '-' + st.logo + '.png', data: new Uint8Array(ab) });
+        });
+      });
+    });
+    chain.then(function () { save(makeZip(files), 'cpuf-' + st.bg + '-' + st.logo + '-all-sizes.zip'); toast('Downloaded ' + files.length + ' sizes'); })
+      .catch(function () { toast('Could not make the zip'); })
+      .then(function () { b.disabled = false; b.textContent = old; });
+  });
 
   /* ---------- every combination ---------- */
   function buildAll() {
@@ -543,7 +632,7 @@
   /* ---------- start ---------- */
   fetch('tokens/pairings.json').then(function (r) { return r.json(); }).then(function (d) {
     d.pairings.forEach(function (p) { (PAIRS[p.background] = PAIRS[p.background] || []).push({ fg: p.foreground, ratio: p.ratio, tier: p.tier }); });
-  }).catch(function () {}).then(function () { sync(); buildAll(); });
+  }).catch(function () {}).then(function () { readHash(); sync(); buildAll(); });
   document.fonts && document.fonts.ready.then(function () { render(); });
 })();
 </script>
