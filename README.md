@@ -81,7 +81,6 @@ Color-on-color combinations the crew picked by eye in December 2026, with their 
 | Mulberry | Yellow | 9.1:1 | Strong |
 | Mulberry | Salmon | 6.4:1 | Strong |
 | Mulberry | Sage | 6.3:1 | Strong |
-| Mulberry | Gold | 5.7:1 | Strong |
 | Black | White | 21.0:1 | Strong |
 | Black | Lime | 16.2:1 | Strong |
 | Black | Sage | 11.7:1 | Strong |

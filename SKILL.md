@@ -37,7 +37,7 @@ Prefer these color-on-color combinations; they are in `tokens/pairings.json` wit
 
 | Background | Foreground colors the crew chose |
 |---|---|
-| Mulberry | White, Yellow, Salmon, Sage, Gold |
+| Mulberry | White, Yellow, Salmon, Sage |
 | Black | White, Lime, Sage, Orange |
 | Terracotta | White, Yellow (large only), Salmon (large only) |
 | Green | White (large only), Yellow (large only) |
