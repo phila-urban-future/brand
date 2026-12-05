@@ -23,6 +23,7 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `templates/` | SVG frames for social posts and report figures, with the right logo already placed |
 | `examples/` | Example charts built with the themes, with rendered PNGs |
 | `make.html` | The designer: pick a platform size, a color and a logo, type your words and download a PNG or SVG. Only on-brand combinations are offered. Also shows every logo on every color |
+| `chart.html` | The chart maker: paste or upload a CSV, pick bar, horizontal bar, line, stacked or dot, pick one of the eight chart styles, add a title and a required source, and download a PNG or SVG at a platform size (or every size as a zip). Runs in the browser; nothing is uploaded. Writes a draft of the alt text |
 | `index.html` | A one-page front door: pick a background and see the right logo, copy colors, see approved pairings. Works as a GitHub Pages site |
 | `SKILL.md` | The rules in a form an AI assistant can load before making anything for CPUF |
 
