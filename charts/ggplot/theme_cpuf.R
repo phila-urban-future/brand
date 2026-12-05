@@ -3,7 +3,7 @@
 #   ggplot(d, aes(year, n, fill = outcome)) + geom_col() + theme_cpuf("mulberry-sage-yellow") + scale_fill_cpuf("mulberry-sage-yellow")
 #   ggplot(d, aes(year, member, fill = nays)) + geom_tile() + theme_cpuf("white") + scale_fill_cpuf_ramp("brand")
 # Text is black or white only. Headings: Bricolage Grotesque Bold. Body: Inter.
-# Fonts: call cpuf_fonts() once per session to load both from Google Fonts (needs the showtext and sysfonts packages and
+# Fonts: call cpuf_fonts() once per session to load both from Google Fonts (needs the showtext, sysfonts and curl packages and
 # an internet connection). Until then the theme uses the device's default font, because naming a font that is not
 # installed makes some R graphics devices draw no text at all.
 # Saving: use cpuf_ggsave() for PNGs. On macOS, R's default PNG device embeds a color profile that shifts the brand colors
@@ -27,13 +27,22 @@ cpuf_ramps <- list(
 )
 
 cpuf_fonts <- function() {
-  ok <- requireNamespace("showtext", quietly = TRUE) && requireNamespace("sysfonts", quietly = TRUE)
-  if (ok) {
+  need <- c("showtext", "sysfonts", "curl")
+  missing <- need[!vapply(need, requireNamespace, logical(1), quietly = TRUE)]
+  if (length(missing)) {
+    message("Install the ", paste(missing, collapse = ", "), " package(s) to use the CPUF fonts; using the default font.")
+    return(invisible(FALSE))
+  }
+  ok <- tryCatch({
     sysfonts::font_add_google("Inter", "Inter")
     sysfonts::font_add_google("Bricolage Grotesque", "Bricolage Grotesque")
     showtext::showtext_auto()
     options(cpuf.fonts = TRUE)
-  } else message("Install the showtext and sysfonts packages to use the CPUF fonts; using the default font.")
+    TRUE
+  }, error = function(e) {
+    message("Could not load the CPUF fonts from Google Fonts (", conditionMessage(e), "); using the default font.")
+    FALSE
+  })
   invisible(ok)
 }
 

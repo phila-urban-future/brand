@@ -144,7 +144,7 @@ cpuf_mpl.use("mulberry-sage-yellow")
 ```
 
 ```r
-source("charts/ggplot/theme_cpuf.R"); cpuf_fonts()   # cpuf_fonts() loads Inter and Bricolage Grotesque if showtext is installed
+source("charts/ggplot/theme_cpuf.R"); cpuf_fonts()   # cpuf_fonts() loads Inter and Bricolage Grotesque if showtext, sysfonts and curl are installed
 p <- ggplot(d, aes(year, n, fill = outcome)) + geom_col() + theme_cpuf("mulberry-sage-yellow") + scale_fill_cpuf("mulberry-sage-yellow")
 cpuf_ggsave("chart.png", p, style = "mulberry-sage-yellow")   # exact brand colors; R's default macOS PNG device shifts them
 ```
