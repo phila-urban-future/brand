@@ -1,0 +1,74 @@
+{
+  "$comment": "CPUF chart theme 'salmon-mulberry-terracotta'. Use as the Vega-Lite `config`. Text is #000000. Headings Bricolage Grotesque Bold, body Inter.",
+  "config": {
+    "background": "#FBB571",
+    "font": "Inter, system-ui, sans-serif",
+    "padding": {
+      "left": 20,
+      "right": 20,
+      "top": 20,
+      "bottom": 16
+    },
+    "title": {
+      "font": "Bricolage Grotesque, Helvetica Neue, Arial, sans-serif",
+      "fontWeight": 700,
+      "fontSize": 22,
+      "color": "#000000",
+      "anchor": "start",
+      "subtitleFont": "Inter, system-ui, sans-serif",
+      "subtitleFontSize": 13,
+      "subtitleColor": "#000000",
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "titleFontWeight": 600,
+      "labelColor": "#000000",
+      "titleColor": "#000000",
+      "domainColor": "#000000",
+      "tickColor": "#000000",
+      "gridColor": "#000000",
+      "gridOpacity": 0.16,
+      "domainWidth": 1.5
+    },
+    "axisX": {
+      "grid": false
+    },
+    "legend": {
+      "labelFont": "Inter, system-ui, sans-serif",
+      "titleFont": "Inter, system-ui, sans-serif",
+      "labelFontSize": 12,
+      "labelColor": "#000000",
+      "titleColor": "#000000",
+      "symbolType": "square",
+      "symbolSize": 110,
+      "orient": "top",
+      "direction": "horizontal",
+      "title": null
+    },
+    "view": {
+      "stroke": null
+    },
+    "mark": {
+      "color": "#6A1A49",
+      "font": "Inter, system-ui, sans-serif"
+    },
+    "bar": {
+      "fill": "#6A1A49"
+    },
+    "text": {
+      "font": "Inter, system-ui, sans-serif",
+      "color": "#000000"
+    },
+    "range": {
+      "category": [
+        "#6A1A49",
+        "#A74F39"
+      ]
+    }
+  }
+}

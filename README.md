@@ -32,8 +32,8 @@ These are stricter than the original design guidelines.
 | Background | Logo | Text |
 |---|---|---|
 | White | Full-color logo (`02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg`) | Black |
-| Mulberry, black, or any dark color | One-color white (`.../02 White/CPUF_Horizontal_WhiteFill.svg`) | White |
-| Sage, lime, yellow, salmon, orange | One-color black (`.../03 Black/CPUF_Horizontal_BlackFill.svg`) | Black |
+| Mulberry, black, terracotta, or any dark color | One-color white (`.../02 White/CPUF_Horizontal_WhiteFill.svg`) | White |
+| Sage, lime, yellow, salmon, orange, green | One-color black (`.../03 Black/CPUF_Horizontal_BlackFill.svg`) | Black |
 | Photograph | One-color black or white, whichever has more contrast | |
 
 - **The full-color logo goes on white only.** The original guidelines also allowed it on black and mulberry; we do not.
@@ -117,7 +117,7 @@ Two picks have a stronger alternative for small text: black on green (5.5:1) and
 
 ## Charts
 
-The crew chose four styles and two heat-map ramps. Themes live in `charts/`; the rules and the file list are in `SKILL.md`.
+The crew chose four styles and two heat-map ramps; four more were added for the terracotta, green, yellow and salmon backgrounds, using only color pairs from the approved list below. Themes live in `charts/`; the rules and the file list are in `SKILL.md`.
 
 | Style | Background | Marks |
 |---|---|---|
@@ -125,6 +125,10 @@ The crew chose four styles and two heat-map ramps. Themes live in `charts/`; the
 | `mulberry-lime-orange` | Mulberry | Lime, orange |
 | `black-sage-yellow` | Black | Sage, yellow |
 | `white-mulberry` | White | Mulberry, green |
+| `terracotta-white-salmon` | Terracotta | White, salmon |
+| `green-black-yellow` | Green | Yellow, black |
+| `yellow-mulberry-green` | Yellow | Mulberry, green |
+| `salmon-mulberry-terracotta` | Salmon | Mulberry, terracotta |
 
 Heat maps and other sequential counts go on white, using the `brand` ramp (sage to orange) or the `mulberry-tint` ramp (one hue). Series marks (bars, lines, points) need at least 3:1 contrast against their background, and text is black or white only. Sequential ramps are exempt at the pale low end, so label the values; the white styles stop at four series colors for the same reason.
 

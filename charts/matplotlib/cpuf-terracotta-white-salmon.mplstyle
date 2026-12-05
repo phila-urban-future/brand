@@ -1,0 +1,29 @@
+# CPUF matplotlib style: terracotta-white-salmon. Text is white. Headings use Bricolage Grotesque via cpuf_mpl.headline().
+figure.facecolor: A74F39
+axes.facecolor: A74F39
+savefig.facecolor: A74F39
+savefig.edgecolor: A74F39
+text.color: FFFFFF
+axes.labelcolor: FFFFFF
+axes.edgecolor: FFFFFF
+xtick.color: FFFFFF
+ytick.color: FFFFFF
+grid.color: FFFFFF
+grid.alpha: 0.16
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.linewidth: 1.5
+axes.prop_cycle: cycler('color', ['FFFFFF', 'FBB571'])
+font.family: sans-serif
+font.sans-serif: Inter, Helvetica Neue, Arial, DejaVu Sans
+axes.titlesize: 16
+axes.titleweight: bold
+axes.titlelocation: left
+legend.frameon: False
+legend.labelcolor: FFFFFF
+figure.figsize: 7, 4.5
+savefig.dpi: 200
