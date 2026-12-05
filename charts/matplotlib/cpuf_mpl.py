@@ -1,7 +1,7 @@
 """CPUF chart helpers for matplotlib.
 
     import cpuf_mpl
-    cpuf_mpl.use("mulberry-sage-yellow")          # or "mulberry-lime-orange", "black-sage-yellow", "white"
+    cpuf_mpl.use("mulberry-sage-yellow")          # or "mulberry-lime-orange", "black-sage-yellow", "white", "terracotta-white-salmon", ...
     fig, ax = plt.subplots()
     ...
     cpuf_mpl.headline(fig, "Title", "Subtitle", "Source: ...")
@@ -23,7 +23,8 @@ RAMPS = {  # name: (stops low to high, color for a value of zero)
     "brand": (["#91CFA7", "#DCE9A4", "#FFE587", "#FBB571", "#D77A32"], "#F1F5E1"),
     "mulberry-tint": (["#F6EAF1", "#C98BB0", "#6A1A49"], "#FAF4F8"),
 }
-TEXT = {"mulberry-sage-yellow": "#FFFFFF", "mulberry-lime-orange": "#FFFFFF", "black-sage-yellow": "#FFFFFF", "white": "#000000"}
+TEXT = {"mulberry-sage-yellow": "#FFFFFF", "mulberry-lime-orange": "#FFFFFF", "black-sage-yellow": "#FFFFFF", "white": "#000000",
+        "terracotta-white-salmon": "#FFFFFF", "green-black-yellow": "#000000", "yellow-mulberry-green": "#000000", "salmon-mulberry-terracotta": "#000000"}
 
 
 def use(style="white"):

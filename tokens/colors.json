@@ -148,6 +148,42 @@
           "#528F6C"
         ],
         "logo": "logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg"
+      },
+      "terracotta-white-salmon": {
+        "background": "#A74F39",
+        "text": "#FFFFFF",
+        "series": [
+          "#FFFFFF",
+          "#FBB571"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg"
+      },
+      "green-black-yellow": {
+        "background": "#528F6C",
+        "text": "#000000",
+        "series": [
+          "#FFE587",
+          "#000000"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg"
+      },
+      "yellow-mulberry-green": {
+        "background": "#FFE587",
+        "text": "#000000",
+        "series": [
+          "#6A1A49",
+          "#528F6C"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg"
+      },
+      "salmon-mulberry-terracotta": {
+        "background": "#FBB571",
+        "text": "#000000",
+        "series": [
+          "#6A1A49",
+          "#A74F39"
+        ],
+        "logo": "logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg"
       }
     },
     "ramps": {

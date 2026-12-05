@@ -20,8 +20,8 @@ Everything needed is in this repo. Read the files named below instead of recreat
 | Background | File |
 |---|---|
 | White | `logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg` |
-| Mulberry, black, any dark color | `logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg` |
-| Sage, lime, yellow, salmon, orange | `logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg` |
+| Mulberry, black, terracotta, any dark color | `logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg` |
+| Sage, lime, yellow, salmon, orange, green | `logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg` |
 | Photo | one-color black or white, whichever has more contrast |
 
 Sizes: the horizontal logo is primary. Under 70px wide use the small-use vertical logo (`logos/04 Small Use`), never below 40px wide. The logomark alone only where the name is already visible nearby (an avatar next to the account name), never below 20px wide. Keep clear space around the logo.
@@ -57,11 +57,15 @@ Pairs the crew picked for use side by side (chart series, adjacent blocks): Mulb
 | `mulberry-lime-orange` | mulberry | lime, orange | white one-color |
 | `black-sage-yellow` | black | sage, yellow | white one-color |
 | `white-mulberry` | white | mulberry, green | full-color |
+| `terracotta-white-salmon` | terracotta | white, salmon | white one-color |
+| `green-black-yellow` | green | yellow, black | black one-color |
+| `yellow-mulberry-green` | yellow | mulberry, green | black one-color |
+| `salmon-mulberry-terracotta` | salmon | mulberry, terracotta | black one-color |
 
 For counts on a white background (heat maps), use a sequential ramp: `brand` (sage, lime, yellow, salmon, orange, with a pale zero) or `mulberry-tint` (one hue). On dark backgrounds, do not use the ramps.
 
 Ready-made themes:
-- Vega-Lite: `charts/vega-lite/cpuf-<style>.json` (use as `config`). Files: `mulberry-sage-yellow`, `mulberry-lime-orange`, `black-sage-yellow`, `white-brand-ramp`, `white-mulberry-tint`.
+- Vega-Lite: `charts/vega-lite/cpuf-<style>.json` (use as `config`). Files: `mulberry-sage-yellow`, `mulberry-lime-orange`, `black-sage-yellow`, `terracotta-white-salmon`, `green-black-yellow`, `yellow-mulberry-green`, `salmon-mulberry-terracotta`, `white-brand-ramp`, `white-mulberry-tint`.
 - matplotlib: `charts/matplotlib/cpuf_mpl.py` and the `.mplstyle` files.
 - ggplot2: `charts/ggplot/theme_cpuf.R`.
 - D3 or hand-built SVG: `charts/js/cpuf-charts.js`.

@@ -12,6 +12,10 @@ export const styles = {
   'mulberry-sage-yellow': { background: palette.mulberry, text: '#FFFFFF', series: [palette.sage, palette.yellow] },
   'mulberry-lime-orange': { background: palette.mulberry, text: '#FFFFFF', series: [palette.lime, palette.orange] },
   'black-sage-yellow':    { background: palette.black,    text: '#FFFFFF', series: [palette.sage, palette.yellow] },
+  'terracotta-white-salmon': { background: palette.terracotta, text: '#FFFFFF', series: [palette.white, palette.salmon] },
+  'green-black-yellow': { background: palette.green, text: '#000000', series: [palette.yellow, palette.black] },
+  'yellow-mulberry-green': { background: palette.yellow, text: '#000000', series: [palette.mulberry, palette.green] },
+  'salmon-mulberry-terracotta': { background: palette.salmon, text: '#000000', series: [palette.mulberry, palette.terracotta] },
   'white-mulberry':       { background: palette.white,    text: '#000000', series: [palette.mulberry, palette.green] }
 };
 
@@ -37,6 +41,6 @@ const lum = h => { const c = toRgb(h).map(v => { v /= 255; return v <= 0.03928 ?
 export const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 // Black or white, whichever reads on `bg`.
-export const textOn = bg => (lum(bg) > 0.35 ? '#000000' : '#FFFFFF');
+export const textOn = bg => (contrast('#FFFFFF', bg) >= contrast('#000000', bg) ? '#FFFFFF' : '#000000');
 
 export const fonts = { heading: "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif", body: "'Inter', system-ui, sans-serif" };
