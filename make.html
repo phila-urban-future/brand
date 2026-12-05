@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make something · CPUF Brand Kit</title>
+<meta name="description" content="Pick a size, a color and a logo, type your words, and download an on-brand graphic for the Center for Philadelphia's Urban Future.">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&family=Unbounded:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF; --black: #000000; --mulberry: #6A1A49;
+    --yellow: #FFE587;
+    --ink: #17101A; --muted: #5B4A54; --line: #E6DBE2; --wash: #F8F3F6;
+    --head: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { font-family: var(--body); color: var(--ink); background: var(--white); line-height: 1.55; font-size: 16px; }
+  img, canvas { max-width: 100%; display: block; }
+  a { color: var(--mulberry); }
+  :focus-visible { outline: 3px solid var(--mulberry); outline-offset: 2px; }
+  .wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin-bottom: 8px; }
+  h3 { font-size: 1.05rem; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mulberry); margin-bottom: 8px; }
+  .lede { color: var(--muted); max-width: 62ch; }
+
+  .bar { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 2px solid var(--black); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; padding-block: 8px; }
+  .bar img { height: 44px; width: auto; }
+  .bar nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  .bar nav a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); padding: 6px 12px; border: 1.5px solid transparent; }
+  .bar nav a:hover, .bar nav a[aria-current] { border-color: var(--ink); }
+
+  .intro { background: var(--mulberry); color: var(--white); padding-block: 44px 40px; }
+  .intro h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.02em; }
+  .intro p { margin-top: 10px; max-width: 62ch; font-size: 1.05rem; }
+
+  .studio { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 36px; padding-block: 36px 56px; align-items: start; }
+  @media (max-width: 980px) { .studio { grid-template-columns: 1fr; } }
+  .controls { display: grid; gap: 28px; }
+  .step > h3 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+  .step > h3 span { font-family: var(--body); font-size: 12px; font-weight: 600; color: var(--white); background: var(--mulberry); padding: 2px 8px; border-radius: 99px; }
+  .step > p.hint { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .group { margin-top: 12px; }
+  .group > b { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { font: inherit; font-size: 14px; text-align: left; background: var(--white); color: var(--ink); border: 1.5px solid var(--line); padding: 8px 12px; cursor: pointer; line-height: 1.25; }
+  .opt:hover { border-color: var(--ink); }
+  .opt[aria-pressed="true"] { border-color: var(--mulberry); box-shadow: inset 0 0 0 1.5px var(--mulberry); background: var(--wash); }
+  .opt small { display: block; color: var(--muted); font-size: 12px; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swb { width: 54px; cursor: pointer; background: none; border: 0; padding: 0; font: inherit; text-align: center; }
+  .swb i { display: block; height: 40px; border: 1.5px solid var(--line); }
+  .swb span { display: block; font-size: 11px; margin-top: 3px; color: var(--muted); }
+  .swb[aria-pressed="true"] i { border-color: var(--mulberry); box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--mulberry); }
+  .swb[aria-pressed="true"] span { color: var(--ink); font-weight: 600; }
+
+  .logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+  .lt { font: inherit; text-align: left; border: 1.5px solid var(--line); background: var(--white); cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .lt:hover { border-color: var(--ink); }
+  .lt[aria-pressed="true"] { border-color: var(--mulberry); box-shadow: inset 0 0 0 1.5px var(--mulberry); }
+  .lt .th { height: 76px; display: grid; place-items: center; padding: 10px; }
+  .lt .th img { max-height: 54px; max-width: 100%; width: auto; height: auto; }
+  .lt .tx { padding: 7px 9px 9px; font-size: 13px; line-height: 1.25; }
+  .lt .tx small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 1px; }
+
+  label.f { display: block; margin-top: 10px; }
+  label.f > span { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  textarea, input[type=text] { width: 100%; font: inherit; font-size: 15px; padding: 9px 11px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); resize: vertical; }
+  textarea:focus, input[type=text]:focus { border-color: var(--mulberry); outline: none; box-shadow: 0 0 0 3px rgba(106, 26, 73, .18); }
+
+  .preview { position: sticky; top: 80px; }
+  @media (max-width: 980px) { .preview { position: static; } }
+  .pframe { background: var(--wash); border: 1px solid var(--line); padding: 16px; display: grid; place-items: center; min-height: 200px; }
+  .pframe canvas { width: auto; height: auto; max-width: 100%; max-height: min(70vh, 720px); box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 8px 24px rgba(0,0,0,.08); }
+  .pmeta { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .pmeta b { color: var(--ink); }
+  .verdict { margin-top: 10px; font-size: 13.5px; border-left: 4px solid var(--mulberry); background: var(--wash); padding: 9px 12px; }
+  .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; font: inherit; font-weight: 600; font-size: 15px; padding: 12px 20px; text-decoration: none; border: 2px solid transparent; cursor: pointer; background: var(--mulberry); color: var(--white); }
+  .btn:hover { background: var(--black); }
+  .btn.alt { background: var(--white); color: var(--mulberry); border-color: var(--mulberry); }
+  .btn.alt:hover { background: var(--mulberry); color: var(--white); }
+
+  .all { border-top: 1px solid var(--line); padding-block: 56px 72px; background: var(--wash); }
+  .all h2 + p { margin-bottom: 22px; }
+  .agroup { margin-top: 28px; }
+  .agroup h3 { margin-bottom: 4px; }
+  .agroup > p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+  .agrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .atile { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; font: inherit; }
+  .atile canvas { width: 100%; height: auto; border: 1px solid var(--line); }
+  .atile:hover canvas { border-color: var(--ink); }
+  .atile span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+  footer { border-top: 2px solid var(--black); padding-block: 24px; font-size: 14px; color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--black); color: var(--white); padding: 10px 18px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
+  .toast.on { opacity: 1; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a href="./" aria-label="CPUF brand kit home"><img src="logos/02%20Horizontal%20Logo/01%20Digital/01%20Full-Colour/CPUF_Horizontal_Color.svg" alt="Center for Philadelphia's Urban Future" height="44"></a>
+  <nav aria-label="Sections"><a href="./">Brand kit</a><a href="make.html" aria-current="page">Make something</a><a href="#all">All combinations</a></nav>
+</div></header>
+
+<main>
+<div class="intro"><div class="wrap">
+  <h1>Make something.</h1>
+  <p>Pick where it is going, a color, and a logo. Type your words. Download the file. Only combinations that follow the brand rules are offered, so whatever you make is on brand.</p>
+</div></div>
+
+<div class="wrap studio">
+  <div class="controls">
+
+    <section class="step" aria-labelledby="s1"><h3 id="s1"><span>1</span> Where is it going?</h3>
+      <p class="hint">Each size is the one the platform shows best. Platforms change their sizes now and then; these were checked in December 2026.</p>
+      <div id="formats"></div>
+    </section>
+
+    <section class="step" aria-labelledby="s2"><h3 id="s2"><span>2</span> Background color</h3>
+      <p class="hint" id="bghint">Text and the one-color logo switch between black and white automatically, whichever reads best.</p>
+      <div class="swatches" id="bgs" role="group" aria-label="Background color"></div>
+      <div class="group"><b>Map detail</b><div class="opts" id="mapopt" role="group" aria-label="Map background detail"></div>
+        <div class="opts" id="mappos" style="margin-top:8px" role="group" aria-label="Map position"></div>
+        <p class="hint" style="margin:6px 0 0">A faint copy of the map grid behind everything, bleeding off the top right. Works on every color.</p></div>
+    </section>
+
+    <section class="step" aria-labelledby="s3"><h3 id="s3"><span>3</span> Logo</h3>
+      <p class="hint" id="logohint">The color of the logo is set by the background, so it is always right.</p>
+      <div class="logos" id="logos" role="group" aria-label="Logo type"></div>
+      <div class="group"><b>Position</b><div class="opts" id="pos" role="group" aria-label="Logo position"></div></div>
+      <div class="group"><b>Size</b><div class="opts" id="size" role="group" aria-label="Logo size"></div></div>
+    </section>
+
+    <section class="step" aria-labelledby="s4"><h3 id="s4"><span>4</span> Your words</h3>
+      <p class="hint">Plain words that state the point. A short headline works best.</p>
+      <label class="f"><span>Headline</span><textarea id="headline" rows="2" maxlength="160">A headline that says the point in plain words</textarea></label>
+      <label class="f"><span>Subhead (optional)</span><textarea id="sub" rows="2" maxlength="220">One sentence of detail: what it counts, who it is for.</textarea></label>
+      <label class="f"><span>Small line (optional)</span><input type="text" id="small" maxlength="120" value="Source or date goes here"></label>
+      <div class="group"><b>Headline font</b><div class="opts" id="hfont" role="group" aria-label="Headline font"></div></div>
+      <div class="group"><b>Headline color</b><div class="swatches" id="hcolor" role="group" aria-label="Headline color"></div></div>
+    </section>
+
+  </div>
+
+  <div class="preview" aria-live="polite">
+    <div class="pframe"><canvas id="cv" aria-label="Preview of your graphic" role="img"></canvas></div>
+    <p class="pmeta" id="pmeta"></p>
+    <p class="verdict" id="verdict"></p>
+    <div class="actions">
+      <button class="btn" id="dlpng" type="button">Download PNG</button>
+      <button class="btn alt" id="dlsvg" type="button">Download SVG</button>
+      <button class="btn alt" id="dlzip" type="button">All sizes (zip)</button>
+      <button class="btn alt" id="copylink" type="button">Copy link</button>
+    </div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn alt" id="logosvg" type="button">Just the logo (SVG)</button>
+      <button class="btn alt" id="logopng" type="button">Just the logo (PNG, clear background)</button>
+    </div>
+    <p class="pmeta" style="margin-top:8px"><small>PNG is ready to post anywhere. &ldquo;All sizes&rdquo; makes this same design for every platform size above (not the profile picture). &ldquo;Copy link&rdquo; saves your choices and words in a web address you can send. The SVG keeps the logo as vector art. Its text uses Bricolage Grotesque, Unbounded and Inter, so install those fonts (see the <a href="./#type">kit</a>) before opening it in a design app.</small></p>
+  </div>
+</div>
+
+<section class="all" id="all"><div class="wrap">
+  <p class="eyebrow">Every combination</p>
+  <h2>All the logos on all the colors.</h2>
+  <p class="lede">This is everything the rules allow: six logo types on eleven backgrounds, each already in the right color. Click one to start from it.</p>
+  <div id="allgrid"></div>
+</div></section>
+</main>
+<footer><div class="wrap">Questions about the brand: <a href="mailto:info@cpuf.org">info@cpuf.org</a> · <a href="https://github.com/phila-urban-future/brand">Source on GitHub</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- data ---------- */
+  var COLORS = [
+    { id: 'white', name: 'White', hex: '#FFFFFF' }, { id: 'black', name: 'Black', hex: '#000000' }, { id: 'mulberry', name: 'Mulberry', hex: '#6A1A49' },
+    { id: 'green', name: 'Green', hex: '#528F6C' }, { id: 'gold', name: 'Gold', hex: '#DAB51A' }, { id: 'terracotta', name: 'Terracotta', hex: '#A74F39' },
+    { id: 'sage', name: 'Sage', hex: '#91CFA7' }, { id: 'lime', name: 'Lime', hex: '#DCE9A4' }, { id: 'yellow', name: 'Yellow', hex: '#FFE587' },
+    { id: 'salmon', name: 'Salmon', hex: '#FBB571' }, { id: 'orange', name: 'Orange', hex: '#D77A32' }
+  ];
+  var byId = {}; COLORS.forEach(function (c) { byId[c.id] = c; });
+
+  // Sizes in pixels. Checked December 2026; platforms change these now and then.
+  var FORMATS = [
+    { id: 'ig-square', platform: 'Instagram', name: 'Post, square', w: 1080, h: 1080, note: 'Shows in the feed and on the profile grid.' },
+    { id: 'ig-portrait', platform: 'Instagram', name: 'Post, portrait', w: 1080, h: 1350, note: '4:5. Takes the most room in the feed.' },
+    { id: 'ig-story', platform: 'Instagram', name: 'Story or Reel cover', w: 1080, h: 1920, safeTop: 250, safeBottom: 250, note: '9:16. The app puts its own buttons at the top and bottom, so text stays out of the top and bottom 250 px.' },
+    { id: 'x-post', platform: 'X / Twitter', name: 'Post image', w: 1600, h: 900, note: '16:9 shows in full in the timeline.' },
+    { id: 'x-header', platform: 'X / Twitter', name: 'Profile header', w: 1500, h: 500, note: '3:1. The profile picture sits over the lower left.' },
+    { id: 'li-post', platform: 'LinkedIn', name: 'Post image', w: 1200, h: 627, note: '1.91:1, the standard link and image size.' },
+    { id: 'li-square', platform: 'LinkedIn', name: 'Post, square', w: 1200, h: 1200, note: 'Takes more room in the feed than the wide size.' },
+    { id: 'li-banner', platform: 'LinkedIn', name: 'Page banner', w: 1128, h: 191, note: 'Very wide and short. Keep words few; the page picture overlaps the lower left.' },
+    { id: 'fb-post', platform: 'Facebook', name: 'Post or link image', w: 1200, h: 630, note: '1.91:1.' },
+    { id: 'email', platform: 'Email newsletter', name: 'Header image', w: 1200, h: 400, note: 'Email apps show it about 600 px wide, so this is double size for sharp screens. Add the text again in the email for people who block images.' },
+    { id: 'og', platform: 'Web', name: 'Link preview card', w: 1200, h: 630, note: 'The picture that shows when a page is shared (Open Graph).' },
+    { id: 'slide', platform: 'Slides & reports', name: 'Slide, 16:9', w: 1920, h: 1080, note: 'Standard widescreen slide.' },
+    { id: 'cover', platform: 'Slides & reports', name: 'Report cover, tall', w: 1700, h: 2200, note: 'US Letter portrait (8.5 × 11 in at 200 dpi). Print it or use it as a PDF cover.' },
+    { id: 'report', platform: 'Slides & reports', name: 'Report figure', w: 1600, h: 900, note: 'Wide figure for a report or the website.' },
+    { id: 'avatar', platform: 'Profile', name: 'Profile picture', w: 1024, h: 1024, note: 'GitHub, LinkedIn, X and most sites crop it to a circle or square. Use the map alone or a short word.' }
+  ];
+
+  var LP = 'logos/';
+  var LOGOS = [
+    { id: 'horizontal', name: 'Spelled out + map', sub: 'Horizontal logo', tip: 'The primary logo. Use it unless it is too wide for the space.',
+      f: { color: '02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg', white: '02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg', black: '02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg' } },
+    { id: 'wordmark', name: 'Spelled out, no map', sub: 'Full-name wordmark', tip: 'The name alone, stacked. Good beside a map or photo that already sits on the page.',
+      f: { white: '05 Wordmark/01 Full Name/02 Digital/CPUF_Wordmark_White.svg', black: '05 Wordmark/01 Full Name/02 Digital/CPUF_Wordmark_Black.svg' } },
+    { id: 'mark', name: 'Map only', sub: 'Logomark', tip: 'Only where the organization name already appears nearby, such as a profile picture.',
+      f: { color: '03 Logomark + Extended/01 Logomark/01 Digital/01 Full-Colour/CPUF_Logomark_Color.svg', white: '03 Logomark + Extended/01 Logomark/01 Digital/02 White/CPUF_Logomark_WhiteFill.svg', black: '03 Logomark + Extended/01 Logomark/01 Digital/03 Black/CPUF_Logomark_BlackFill.svg' } },
+    { id: 'stacked', name: 'CPUF + map', sub: 'Stacked logo', tip: 'Four-letter logo with the map above. Use when the name is spelled out elsewhere on the page, or the space is tall and narrow.',
+      f: { color: '01 Vertical Logo/01 Digital/01 Full-Colour/CPUF_VerticalLogo_Color.svg', white: '01 Vertical Logo/01 Digital/02 White/CPUF_VerticalLogo_WhiteFill.svg', black: '01 Vertical Logo/01 Digital/03 Black/CPUF_VerticalLogo_BlackFill.svg' } },
+    { id: 'small', name: 'CPUF + map, small', sub: 'Small-use logo', tip: 'The four-letter logo drawn for small sizes, under 70 px wide.',
+      f: { color: '04 Small Use/02 Digital/01 Full Color/CPUF_Small_Color.svg', white: '04 Small Use/02 Digital/02 White/CPUF_Small_WhiteFill.svg', black: '04 Small Use/02 Digital/03 Black/CPUF_Small_BlackFill.svg' } },
+    { id: 'initials', name: 'CPUF alone', sub: 'Initials wordmark', tip: 'The four letters with no map. Use when the full name is already on the page.',
+      f: { white: '05 Wordmark/02 Initials/02 Digital/CPUF_InitialWordmark_White.svg', black: '05 Wordmark/02 Initials/02 Digital/CPUF_InitialWordmark_Black.svg' } }
+  ];
+  var logoById = {}; LOGOS.forEach(function (l) { logoById[l.id] = l; });
+
+  var HFONTS = [
+    { id: 'bricolage', name: 'Bricolage Grotesque Bold', sub: 'House heading font', family: "'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif", css: 'Bricolage Grotesque', weight: 700, f0: 0.118, lh: 1.04 },
+    { id: 'unbounded', name: 'Unbounded Semibold', sub: 'From the original brand package', family: "'Unbounded', 'Helvetica Neue', Arial, sans-serif", css: 'Unbounded', weight: 600, f0: 0.082, lh: 1.15 }
+  ];
+  var fontById = {}; HFONTS.forEach(function (f) { fontById[f.id] = f; });
+
+  /* ---------- color math ---------- */
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+  function lum(h) { var c = rgb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function textOn(bg) { return cr('#FFFFFF', bg) >= cr('#000000', bg) ? '#FFFFFF' : '#000000'; }
+  // The house logo rule: full color on white only; otherwise one-color white or black, whichever reads better.
+  function variantFor(logo, bgHex) {
+    if (bgHex.toUpperCase() === '#FFFFFF') return logo.f.color ? 'color' : 'black';
+    return textOn(bgHex) === '#FFFFFF' ? 'white' : 'black';
+  }
+
+  /* ---------- state ---------- */
+  var st = { fmt: 'ig-square', bg: 'mulberry', logo: 'horizontal', pos: 'top', size: 'm', hfont: 'bricolage', hcolor: 'default', map: 'off', mapPos: 'auto' };
+  // The map grid graphic used as a faint background detail, as on the vision page. White fill on colors, black fill on white.
+  var MAPFILE = { white: '03 Logomark + Extended/02 Extended Logo/01 Digital/02 White/CPUF_Extended_WhiteFill.svg', black: '03 Logomark + Extended/02 Extended Logo/01 Digital/03 Black/CPUF_Extended_BlackFill.svg' };
+  var PAIRS = {}; // background id -> [{fg, ratio, tier}]
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- logo loading ---------- */
+  var svgCache = {};
+  function loadSvg(path) {
+    if (svgCache[path]) return svgCache[path];
+    svgCache[path] = fetch(encodeURI(LP + path)).then(function (r) { if (!r.ok) throw new Error(path); return r.text(); }).then(function (t) {
+      var vb = /viewBox="([\d.\-\s]+)"/.exec(t); var p = vb[1].trim().split(/\s+/).map(Number);
+      t = t.replace(/<\?xml[^>]*\?>/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+      return { text: t, vw: p[2], vh: p[3], vb: vb[1] };
+    });
+    return svgCache[path];
+  }
+  var imgCache = {};
+  function loadImg(path) {
+    if (imgCache[path]) return imgCache[path];
+    imgCache[path] = loadSvg(path).then(function (s) {
+      var scale = 8; // rasterize the SVG large so it stays sharp when drawn smaller
+      var t = s.text.replace(/<svg\b([^>]*)>/, function (m, a) {
+        a = a.replace(/\s(width|height)="[^"]*"/g, '');
+        return '<svg' + a + ' width="' + (s.vw * scale) + '" height="' + (s.vh * scale) + '">';
+      });
+      return new Promise(function (res, rej) {
+        var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej;
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(t);
+      });
+    });
+    return imgCache[path];
+  }
+
+  /* ---------- layout ---------- */
+  var mctx = document.createElement('canvas').getContext('2d');
+  function setFont(ctx, weight, px, family) { ctx.font = weight + ' ' + px + 'px ' + family; }
+  function wrap(ctx, text, maxW) {
+    var lines = [];
+    String(text).split(/\n/).forEach(function (para) {
+      var words = para.split(/\s+/).filter(Boolean), line = '';
+      if (!words.length) { lines.push(''); return; }
+      words.forEach(function (w) {
+        var test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width <= maxW || !line) line = test; else { lines.push(line); line = w; }
+      });
+      lines.push(line);
+    });
+    return lines;
+  }
+
+  function compute(s, svg, mapAr) {
+    var fmt = FORMATS.filter(function (f) { return f.id === s.fmt; })[0];
+    var bg = byId[s.bg].hex, tx = textOn(bg), W = fmt.w, H = fmt.h, mn = Math.min(W, H);
+    var hf = fontById[s.hfont];
+    var logo = logoById[s.logo], variant = variantFor(logo, bg), file = logo.f[variant];
+    var hcol = tx;
+    if (s.hcolor !== 'default' && byId[s.hcolor]) hcol = byId[s.hcolor].hex;
+    var margin = Math.round(Math.max(0.065 * mn, 22)), safeT = fmt.safeTop || 0, safeB = fmt.safeBottom || 0;
+    var wide = W / H >= 2.5;
+    var ar = svg.vw / svg.vh, lw, lh;
+    var minW = s.logo === 'mark' ? 20 : 40;
+    if (wide) {
+      lh = H * ({ s: 0.3, m: 0.4, l: 0.54 }[s.size]); lw = lh * ar;
+      if (lw > W * 0.34) { lw = W * 0.34; lh = lw / ar; }
+    } else {
+      lw = W * ({ s: 0.2, m: 0.29, l: 0.42 }[s.size]); lh = lw / ar;
+      var cap = H * 0.3; if (lh > cap) { lh = cap; lw = lh * ar; }
+    }
+    if (lw < minW) { lw = minW; lh = lw / ar; }
+    var out = { fmt: fmt, W: W, H: H, bg: bg, tx: tx, hcol: hcol, variant: variant, file: file, logo: { w: lw, h: lh, x: 0, y: 0 }, lines: [], margin: margin, wide: wide };
+    var headline = (s.headline || '').trim(), sub = (s.sub || '').trim(), small = (s.small || '').trim();
+    var smallPx = Math.max(14, Math.round(0.024 * mn)), gap = Math.round(margin * 0.55);
+
+    if (wide) {
+      // Long formats: the logo sits tight in a corner (upper left, or lower right) with a small even buffer;
+      // the headline takes the opposite side so the two make a diagonal.
+      var buf = Math.max(16, Math.round(0.1 * H)), side = Math.max(buf, Math.round(0.022 * W)), ul = s.pos === 'top';
+      out.logo.x = ul ? buf : W - buf - lw; out.logo.y = ul ? buf : H - buf - lh;
+      var x0, tw;
+      if (ul) { x0 = Math.max(buf + lw + side * 1.4, W * 0.36); tw = W - side - x0; } else { x0 = side; tw = W - buf - lw - side * 2.2; }
+      if (headline && tw > 180) {
+        var px = Math.round(H * 0.3), lines;
+        for (; px >= 16; px -= 2) { setFont(mctx, hf.weight, px, hf.family); lines = wrap(mctx, headline.replace(/\n/g, ' '), tw); if (lines.length <= 2 && lines.length * px * hf.lh <= H - 2 * buf) break; }
+        var bh = lines.length * px * hf.lh;
+        var yt = ul ? H - buf - bh : buf; // upper-left logo: text drops to the lower right; lower-right logo: text rises to the upper left
+        lines.forEach(function (l, i) { out.lines.push({ t: l, x: x0, y: yt + i * px * hf.lh + px * 0.82, px: px, role: 'h', color: hcol }); });
+      }
+    } else {
+      var availTop = margin + safeT, availBottom = H - margin - safeB, top = s.pos === 'top';
+      out.logo.x = margin; out.logo.y = top ? availTop : availBottom - lh;
+      var bt = top ? out.logo.y + lh + gap * 1.4 : availTop, bb = top ? availBottom : out.logo.y - gap * 1.4;
+      var bw = W - 2 * margin, avail = bb - bt;
+      // fit headline, sub, small into the block
+      var hpx = Math.round(hf.f0 * mn), hl = [], sl = [], spx, sm = [];
+      for (; hpx >= 18; hpx -= 2) {
+        setFont(mctx, hf.weight, hpx, hf.family); hl = headline ? wrap(mctx, headline, bw) : [];
+        spx = Math.max(18, Math.min(Math.round(0.05 * mn), Math.round(hpx * 0.42)));
+        setFont(mctx, 500, spx, "'Inter', system-ui, sans-serif"); sl = sub ? wrap(mctx, sub, bw) : [];
+        setFont(mctx, 500, smallPx, "'Inter', system-ui, sans-serif"); sm = small ? wrap(mctx, small, bw) : [];
+        var hH = hl.length * hpx * hf.lh, sH = sl.length * spx * 1.35, mH = sm.length * smallPx * 1.35;
+        var total = hH + (sl.length ? gap + sH : 0) + (sm.length ? gap + mH : 0);
+        if (hl.length <= 7 && total <= avail) break;
+      }
+      hH = hl.length * hpx * hf.lh; sH = sl.length * spx * 1.35; mH = sm.length * smallPx * 1.35;
+      total = hH + (sl.length ? gap + sH : 0) + (sm.length ? gap + mH : 0);
+      var y0 = top ? bb - total : bt; // top: anchored to the bottom; bottom: anchored to the top
+      var cy = y0;
+      hl.forEach(function (l, i) { out.lines.push({ t: l, x: margin, y: cy + i * hpx * hf.lh + hpx * 0.82, px: hpx, role: 'h', color: hcol }); });
+      cy += hH;
+      if (sl.length) { cy += gap; sl.forEach(function (l, i) { out.lines.push({ t: l, x: margin, y: cy + i * spx * 1.35 + spx * 1.02, px: spx, role: 's', color: tx }); }); cy += sH; }
+      if (sm.length) { cy += gap; sm.forEach(function (l, i) { out.lines.push({ t: l, x: margin, y: cy + i * smallPx * 1.35 + smallPx * 1.02, px: smallPx, role: 'm', color: tx }); }); }
+    }
+    out.hf = hf;
+    if (s.map === 'on') {
+      var white = bg.toUpperCase() === '#FFFFFF', dark = lum(bg) < 0.2;
+      var mf = white ? MAPFILE.black : MAPFILE.white;
+      out.map = { file: mf, alpha: white ? 0.06 : (dark ? 0.09 : 0.24), ar: mapAr };
+      var pos = s.mapPos === 'auto' ? (W / H > 2.5 ? 'center' : 'tr') : s.mapPos; // long, short banners show the middle of the grid; everything else bleeds off the top right
+      var mh, mw;
+      if (pos === 'tr') { mh = 1.25 * H; mw = Math.min(Math.max(mh * mapAr, 0.55 * W), 1.1 * W); mh = mw / mapAr; out.map.x = W - mw + 0.08 * W; out.map.y = -0.1 * H; }
+      else if (pos === 'br') { mh = 1.25 * H; mw = Math.min(Math.max(mh * mapAr, 0.55 * W), 1.1 * W); mh = mw / mapAr; out.map.x = W - mw + 0.08 * W; out.map.y = H - mh + 0.1 * H; }
+      else { // centered: wide formats show the middle of the grid; tall formats fill the width and sit in the middle
+        if (W / H > 2.5) { mw = 0.7 * W; } else { mw = Math.max(1.3 * W, 0.62 * H * mapAr); }
+        mh = mw / mapAr; out.map.x = (W - mw) / 2; out.map.y = (H - mh) / 2;
+      }
+      out.map.w = mw; out.map.h = mh; out.mapPos = pos;
+    }
+    return out;
+  }
+
+  /* ---------- drawing ---------- */
+  var mapImg = null;
+  function draw(canvas, L, img, scale) {
+    scale = scale || 1;
+    canvas.width = Math.round(L.W * scale); canvas.height = Math.round(L.H * scale);
+    var c = canvas.getContext('2d'); c.setTransform(scale, 0, 0, scale, 0, 0);
+    c.fillStyle = L.bg; c.fillRect(0, 0, L.W, L.H);
+    c.imageSmoothingQuality = 'high';
+    if (L.map && mapImg) { c.globalAlpha = L.map.alpha; c.drawImage(mapImg, L.map.x, L.map.y, L.map.w, L.map.h); c.globalAlpha = 1; }
+    c.drawImage(img, L.logo.x, L.logo.y, L.logo.w, L.logo.h);
+    c.textBaseline = 'alphabetic';
+    L.lines.forEach(function (ln) {
+      var fam = ln.role === 'h' ? L.hf.family : "'Inter', system-ui, sans-serif", w = ln.role === 'h' ? L.hf.weight : 500;
+      setFont(c, w, ln.px, fam); c.fillStyle = ln.color; c.fillText(ln.t, ln.x, ln.y);
+    });
+  }
+
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var mapSvgText = '';
+  function toSvg(L, svg) {
+    var inner = svg.text.replace(/<svg\b([^>]*)>/, function (m, a) {
+      a = a.replace(/\s(width|height|x|y)="[^"]*"/g, '').replace(/\sid="[^"]*"/, '');
+      return '<svg' + a + ' x="' + L.logo.x.toFixed(2) + '" y="' + L.logo.y.toFixed(2) + '" width="' + L.logo.w.toFixed(2) + '" height="' + L.logo.h.toFixed(2) + '">';
+    });
+    var mapSvg = '';
+    if (L.map && mapSvgText) {
+      mapSvg = '<g opacity="' + L.map.alpha + '">' + mapSvgText.replace(/<svg\b([^>]*)>/, function (m, a) { a = a.replace(/\s(width|height|x|y)="[^"]*"/g, '').replace(/\sid="[^"]*"/, ''); return '<svg' + a + ' x="' + L.map.x.toFixed(1) + '" y="' + L.map.y.toFixed(1) + '" width="' + L.map.w.toFixed(1) + '" height="' + L.map.h.toFixed(1) + '">'; }) + '</g>\n';
+    }
+    var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">\n<rect width="100%" height="100%" fill="' + L.bg + '"/>\n' + mapSvg + inner + '\n';
+    L.lines.forEach(function (ln) {
+      var fam = ln.role === 'h' ? L.hf.css : 'Inter', w = ln.role === 'h' ? L.hf.weight : 500;
+      out += '<text x="' + ln.x.toFixed(2) + '" y="' + ln.y.toFixed(2) + '" font-family="' + fam + ', sans-serif" font-weight="' + w + '" font-size="' + ln.px + '" fill="' + ln.color + '">' + esc(ln.t) + '</text>\n';
+    });
+    return out + '</svg>\n';
+  }
+
+  /* ---------- UI ---------- */
+  function btn(parent, cls, html, pressed, onclick, label) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html;
+    b.setAttribute('aria-pressed', pressed ? 'true' : 'false'); if (label) b.setAttribute('aria-label', label);
+    b.addEventListener('click', onclick); parent.appendChild(b); return b;
+  }
+
+  function isWide() { var f = FORMATS.filter(function (x) { return x.id === st.fmt; })[0]; return f.w / f.h >= 2.5; }
+  function buildFormats() {
+    var host = $('formats'); host.innerHTML = '';
+    var groups = []; FORMATS.forEach(function (f) { if (groups.indexOf(f.platform) < 0) groups.push(f.platform); });
+    groups.forEach(function (p) {
+      var g = document.createElement('div'); g.className = 'group'; g.innerHTML = '<b>' + p + '</b>';
+      var o = document.createElement('div'); o.className = 'opts'; g.appendChild(o);
+      FORMATS.filter(function (f) { return f.platform === p; }).forEach(function (f) {
+        btn(o, 'opt', f.name + '<small>' + f.w + ' × ' + f.h + ' px</small>', st.fmt === f.id, function () { st.fmt = f.id; if (f.id === 'avatar' && st.logo !== 'mark' && st.logo !== 'initials') st.logo = 'mark'; sync(); });
+      });
+      host.appendChild(g);
+    });
+  }
+  function buildBgs() {
+    var host = $('bgs'); host.innerHTML = '';
+    COLORS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'swb'; b.setAttribute('aria-pressed', st.bg === c.id ? 'true' : 'false'); b.setAttribute('aria-label', c.name);
+      b.innerHTML = '<i style="background:' + c.hex + '"></i><span>' + c.name + '</span>';
+      b.addEventListener('click', function () { st.bg = c.id; st.hcolor = 'default'; sync(); }); host.appendChild(b);
+    });
+  }
+  function buildMap() {
+    var m = $('mapopt'); m.innerHTML = '';
+    [['off', 'None'], ['on', 'Faint map']].forEach(function (p) { btn(m, 'opt', p[1], st.map === p[0], function () { st.map = p[0]; sync(); }); });
+    var mp = $('mappos'); mp.innerHTML = ''; mp.style.display = st.map === 'on' ? '' : 'none';
+    [['auto', 'Best for this size'], ['tr', 'Top right'], ['center', 'Centered'], ['br', 'Bottom right']].forEach(function (p) { btn(mp, 'opt', p[1], st.mapPos === p[0], function () { st.mapPos = p[0]; sync(); }); });
+  }
+  function buildLogos() {
+    var host = $('logos'); host.innerHTML = '';
+    var bg = byId[st.bg].hex;
+    LOGOS.forEach(function (l) {
+      var v = variantFor(l, bg), b = document.createElement('button'); b.type = 'button'; b.className = 'lt'; b.setAttribute('aria-pressed', st.logo === l.id ? 'true' : 'false');
+      b.title = l.tip;
+      b.innerHTML = '<span class="th" style="background:' + bg + '"><img alt="" src="' + encodeURI(LP + l.f[v]) + '"></span><span class="tx">' + l.name + '<small>' + l.sub + '</small></span>';
+      b.addEventListener('click', function () { st.logo = l.id; sync(); }); host.appendChild(b);
+    });
+    var pos = $('pos'); pos.innerHTML = '';
+    (isWide() ? [['top', 'Upper left'], ['bottom', 'Lower right']] : [['top', 'Top left'], ['bottom', 'Bottom left']]).forEach(function (p) { btn(pos, 'opt', p[1], st.pos === p[0], function () { st.pos = p[0]; sync(); }); });
+    var size = $('size'); size.innerHTML = '';
+    [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']].forEach(function (p) { btn(size, 'opt', p[1], st.size === p[0], function () { st.size = p[0]; sync(); }); });
+  }
+  function buildText() {
+    var hf = $('hfont'); hf.innerHTML = '';
+    HFONTS.forEach(function (f) { btn(hf, 'opt', f.name + '<small>' + f.sub + '</small>', st.hfont === f.id, function () { st.hfont = f.id; sync(); }); });
+    var host = $('hcolor'); host.innerHTML = '';
+    var bg = byId[st.bg], tx = textOn(bg.hex);
+    var opts = [{ id: 'default', name: tx === '#FFFFFF' ? 'White' : 'Black', hex: tx, note: 'Default' }];
+    (PAIRS[st.bg] || []).forEach(function (p) {
+      if (byId[p.fg] && byId[p.fg].hex.toUpperCase() !== tx) opts.push({ id: p.fg, name: byId[p.fg].name, hex: byId[p.fg].hex, note: p.ratio + ':1' + (p.tier === 'strong' ? '' : ', large text only') });
+    });
+    opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'swb'; b.setAttribute('aria-pressed', st.hcolor === o.id ? 'true' : 'false'); b.setAttribute('aria-label', 'Headline ' + o.name + ', ' + o.note);
+      b.title = o.name + ' · ' + o.note;
+      b.innerHTML = '<i style="background:' + o.hex + ';outline:1px solid ' + (o.hex.toUpperCase() === bg.hex.toUpperCase() ? '#000' : 'transparent') + '"></i><span>' + o.name + '</span>';
+      b.addEventListener('click', function () { st.hcolor = o.id; sync(); }); host.appendChild(b);
+    });
+  }
+
+  var toastEl = $('toast'), tt;
+  function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
+
+  var token = 0;
+  function render() {
+    var my = ++token;
+    var bg = byId[st.bg].hex, logo = logoById[st.logo], v = variantFor(logo, bg), file = logo.f[v];
+    var mfile = st.map === 'on' ? (bg.toUpperCase() === '#FFFFFF' ? MAPFILE.black : MAPFILE.white) : null;
+    Promise.all([loadSvg(file), loadImg(file), fontsReady(), mfile ? loadSvg(mfile) : null, mfile ? loadImg(mfile) : null]).then(function (r) {
+      if (my !== token) return;
+      mapImg = r[4]; mapSvgText = r[3] ? r[3].text : '';
+      var L = compute({ fmt: st.fmt, bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, headline: $('headline').value, sub: $('sub').value, small: $('small').value, mapPos: st.mapPos }, r[0], r[3] ? r[3].vw / r[3].vh : 1);
+      draw($('cv'), L, r[1], 1); current = { L: L, svg: r[0], img: r[1], file: file, variant: v, mapAr: r[3] ? r[3].vw / r[3].vh : 1 }; writeHash();
+      var f = L.fmt;
+      $('pmeta').innerHTML = '<b>' + f.platform + ' · ' + f.name + '</b> · ' + f.w + ' × ' + f.h + ' px. ' + f.note;
+      var vn = { color: 'full-color logo', white: 'one-color white logo', black: 'one-color black logo' }[v];
+      var tn = L.tx === '#FFFFFF' ? 'white' : 'black';
+      $('verdict').textContent = byId[st.bg].name + ' background: ' + vn + ', ' + tn + ' text.' + (st.map === 'on' ? ' Faint map detail behind.' : '') + ' ' + logo.tip;
+    });
+  }
+  var fontP;
+  function fontsReady() {
+    if (!fontP) fontP = Promise.all([document.fonts.load('700 40px "Bricolage Grotesque"'), document.fonts.load('600 40px "Unbounded"'), document.fonts.load('500 20px "Inter"')]).catch(function () {});
+    return fontP;
+  }
+  var current = null;
+
+  function sync() { buildFormats(); buildBgs(); buildMap(); buildLogos(); buildText(); render(); }
+
+  function fname(ext) { return 'cpuf-' + st.fmt + '-' + st.bg + '-' + st.logo + '.' + ext; }
+  function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  $('dlpng').addEventListener('click', function () {
+    if (!current) return;
+    $('cv').toBlob(function (b) { save(b, fname('png')); toast('Downloaded ' + fname('png')); }, 'image/png');
+  });
+  $('dlsvg').addEventListener('click', function () {
+    if (!current) return;
+    save(new Blob([toSvg(current.L, current.svg)], { type: 'image/svg+xml' }), fname('svg')); toast('Downloaded ' + fname('svg'));
+  });
+  ['headline', 'sub', 'small'].forEach(function (id) { $(id).addEventListener('input', render); });
+
+  /* ---------- just the logo ---------- */
+  function logoName(ext) { return 'cpuf-logo-' + st.logo + '-' + (current ? current.variant : 'color') + '.' + ext; }
+  $('logosvg').addEventListener('click', function () {
+    if (!current) return;
+    save(new Blob([current.svg.text], { type: 'image/svg+xml' }), logoName('svg')); toast('Downloaded ' + logoName('svg'));
+  });
+  $('logopng').addEventListener('click', function () {
+    if (!current) return;
+    var w = 2400, h = Math.round(w * current.svg.vh / current.svg.vw), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    var x = cv.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(current.img, 0, 0, w, h);
+    cv.toBlob(function (b) { save(b, logoName('png')); toast('Downloaded ' + logoName('png')); }, 'image/png');
+  });
+
+  /* ---------- shareable link ---------- */
+  var KEYS = ['fmt', 'bg', 'logo', 'pos', 'size', 'hfont', 'hcolor', 'map', 'mapPos'];
+  function writeHash() {
+    var p = new URLSearchParams();
+    KEYS.forEach(function (k) { p.set(k, st[k]); });
+    p.set('h', $('headline').value); p.set('s', $('sub').value); p.set('t', $('small').value);
+    try { history.replaceState(null, '', '#' + p.toString()); } catch (e) {}
+  }
+  function readHash() {
+    if (location.hash.length < 2) return;
+    var p = new URLSearchParams(location.hash.slice(1));
+    var ok = {
+      fmt: function (v) { return FORMATS.some(function (f) { return f.id === v; }); },
+      bg: function (v) { return !!byId[v]; }, logo: function (v) { return !!logoById[v]; }, hfont: function (v) { return !!fontById[v]; },
+      pos: function (v) { return v === 'top' || v === 'bottom'; }, size: function (v) { return v === 's' || v === 'm' || v === 'l'; },
+      map: function (v) { return v === 'on' || v === 'off'; }, mapPos: function (v) { return ['auto', 'tr', 'br', 'center'].indexOf(v) >= 0; },
+      hcolor: function (v) { return v === 'default' || (byId[v] && (PAIRS[st.bg] || []).some(function (q) { return q.fg === v; })); }
+    };
+    ['fmt', 'bg', 'logo', 'hfont', 'pos', 'size', 'map', 'mapPos', 'hcolor'].forEach(function (k) { var v = p.get(k); if (v !== null && ok[k](v)) st[k] = v; });
+    if (p.has('h')) $('headline').value = p.get('h').slice(0, 300);
+    if (p.has('s')) $('sub').value = p.get('s').slice(0, 400);
+    if (p.has('t')) $('small').value = p.get('t').slice(0, 200);
+  }
+  $('copylink').addEventListener('click', function () {
+    writeHash();
+    (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(function () { toast('Link copied'); }, function () { toast('Copy the address from the address bar'); });
+  });
+
+  /* ---------- all sizes (zip) ---------- */
+  var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u8) { var c = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function makeZip(files) { // files: [{name, data:Uint8Array}], stored (no compression); PNGs are already compressed
+    var enc = new TextEncoder(), parts = [], central = [], off = 0;
+    files.forEach(function (f) {
+      var nm = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+      h.setUint16(10, 0, true); h.setUint16(12, 0x21, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true);
+      h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+      parts.push(h.buffer, nm, f.data);
+      var c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+      c.setUint16(12, 0, true); c.setUint16(14, 0x21, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true);
+      c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      central.push(c.buffer, nm);
+      off += 30 + nm.length + f.data.length;
+    });
+    var csize = central.reduce(function (a, b) { return a + b.byteLength; }, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+    return new Blob(parts.concat(central, [e.buffer]), { type: 'application/zip' });
+  }
+  $('dlzip').addEventListener('click', function () {
+    if (!current) return;
+    var b = $('dlzip'), old = b.textContent; b.disabled = true; b.textContent = 'Making files…';
+    var base = { bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, mapPos: st.mapPos, headline: $('headline').value, sub: $('sub').value, small: $('small').value };
+    var list = FORMATS.filter(function (f) { return f.id !== 'avatar'; }), files = [], cur = current;
+    var chain = Promise.resolve();
+    list.forEach(function (f) {
+      chain = chain.then(function () {
+        var o = {}; for (var k in base) o[k] = base[k]; o.fmt = f.id;
+        var L = compute(o, cur.svg, cur.mapAr), cv = document.createElement('canvas'); draw(cv, L, cur.img, 1);
+        return new Promise(function (res) { cv.toBlob(res, 'image/png'); }).then(function (bl) { return bl.arrayBuffer(); }).then(function (ab) {
+          files.push({ name: 'cpuf-' + f.id + '-' + st.bg + '-' + st.logo + '.png', data: new Uint8Array(ab) });
+        });
+      });
+    });
+    chain.then(function () { save(makeZip(files), 'cpuf-' + st.bg + '-' + st.logo + '-all-sizes.zip'); toast('Downloaded ' + files.length + ' sizes'); })
+      .catch(function () { toast('Could not make the zip'); })
+      .then(function () { b.disabled = false; b.textContent = old; });
+  });
+
+  /* ---------- every combination ---------- */
+  function buildAll() {
+    var host = $('allgrid'); host.innerHTML = '';
+    LOGOS.forEach(function (l) {
+      var g = document.createElement('div'); g.className = 'agroup';
+      g.innerHTML = '<h3>' + l.name + '</h3><p>' + l.sub + '. ' + l.tip + '</p>';
+      var grid = document.createElement('div'); grid.className = 'agrid'; g.appendChild(grid);
+      COLORS.forEach(function (c) {
+        var v = variantFor(l, c.hex), file = l.f[v];
+        var t = document.createElement('button'); t.type = 'button'; t.className = 'atile';
+        var cv = document.createElement('canvas'); cv.width = 380; cv.height = 238; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', l.name + ' on ' + c.name);
+        var vn = { color: 'full-color', white: 'white', black: 'black' }[v];
+        t.appendChild(cv); var sp = document.createElement('span'); sp.textContent = c.name + ' · ' + vn + ' logo'; t.appendChild(sp);
+        t.addEventListener('click', function () { st.logo = l.id; st.bg = c.id; st.hcolor = 'default'; if (st.fmt === 'avatar' && l.id !== 'mark' && l.id !== 'initials') st.fmt = 'ig-square'; sync(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        grid.appendChild(t);
+        loadSvg(file).then(function (s) { return loadImg(file).then(function (im) {
+          var x = cv.getContext('2d'); x.fillStyle = c.hex; x.fillRect(0, 0, cv.width, cv.height);
+          var ar = s.vw / s.vh, h = cv.height * 0.5, w = h * ar; if (w > cv.width * 0.62) { w = cv.width * 0.62; h = w / ar; }
+          x.imageSmoothingQuality = 'high'; x.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+        }); });
+      });
+      host.appendChild(g);
+    });
+  }
+
+  /* ---------- start ---------- */
+  fetch('tokens/pairings.json').then(function (r) { return r.json(); }).then(function (d) {
+    d.pairings.forEach(function (p) { (PAIRS[p.background] = PAIRS[p.background] || []).push({ fg: p.foreground, ratio: p.ratio, tier: p.tier }); });
+  }).catch(function () {}).then(function () { readHash(); sync(); buildAll(); });
+  document.fonts && document.fonts.ready.then(function () { render(); });
+})();
+</script>
+</body>
+</html>

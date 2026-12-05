@@ -12,7 +12,7 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `logos/02 Horizontal Logo` | The primary logo, digital and print |
 | `logos/03 Logomark + Extended` | The logomark alone, plus the extended grid graphics |
 | `logos/04 Small Use` | The vertical logo built for small sizes |
-| `logos/05 Wordmark` | Full-name wordmark. The initials wordmark is not in use for now (its files stay in `02 Initials`). |
+| `logos/05 Wordmark` | Full-name wordmark (the name, no map) and the initials wordmark (CPUF alone, no map) |
 | `logos/06 Starter Kit` | The common PNGs, sorted by color |
 | `fonts/Bricolage Grotesque`, `fonts/Inter` | The heading and body fonts, with their licenses, for installing or offline use (see `fonts/README.md`) |
 | `fonts/Unbounded` | Unbounded, the typeface of the logo (SIL Open Font License; see `fonts/README.md`) |
@@ -22,6 +22,7 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `assets/` | Profile pictures, LinkedIn banner, social and link-preview cards, favicons and an email signature, ready to upload |
 | `templates/` | SVG frames for social posts and report figures, with the right logo already placed |
 | `examples/` | Example charts built with the themes, with rendered PNGs |
+| `make.html` | The designer: pick a platform size, a color and a logo, type your words and download a PNG or SVG. Only on-brand combinations are offered. Also shows every logo on every color |
 | `index.html` | A one-page front door: pick a background and see the right logo, copy colors, see approved pairings. Works as a GitHub Pages site |
 | `SKILL.md` | The rules in a form an AI assistant can load before making anything for CPUF |
 
@@ -38,7 +39,7 @@ These are stricter than the original design guidelines.
 
 - **The full-color logo goes on white only.** The original guidelines also allowed it on black and mulberry; we do not.
 - **Mulberry backgrounds use white text** and the white one-color logo.
-- **Use the spelled-out logo.** The horizontal logo carries the full name. The CPUF initials wordmark is not in use for now.
+- **Spelled out is the default.** The horizontal logo carries the full name; use it whenever the name is not already on the page. The four-letter logos (CPUF with the map, or CPUF alone) are for tight or tall spaces, and for pages where the full name already appears.
 - Horizontal is the primary logo. Use the vertical (stacked) logo only when the horizontal is too wide.
 - The logomark alone is only for places where the organization's name already appears nearby, such as a profile picture next to the account name.
 - **Small sizes.** Under 70px wide, use the small-use vertical logo. Never show the logo below 40px wide, or the logomark below 20px wide.
@@ -64,9 +65,9 @@ Text on pages is black, white or mulberry; text on charts is black or white. Gre
 
 ## Typography
 
-- **Headings: Bricolage Grotesque Bold.** Chosen by the crew in December 2026. This updates the original guidelines, which specified Unbounded for headings.
+- **Headings: Bricolage Grotesque Bold.** Chosen by the crew in December 2026. The original guidelines specified Unbounded Semibold for headings; it stays available as an alternate (set with optical kerning and tracking 0) and is an option in the designer.
 - **Body: Inter.**
-- **Unbounded** is the typeface of the logo only. Do not retype the logo.
+- **Unbounded** is the typeface of the logo and an alternate heading font. Do not retype the logo.
 
 Load the web fonts with
 `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600&display=swap`

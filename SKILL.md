@@ -10,10 +10,14 @@ Everything needed is in this repo. Read the files named below instead of recreat
 ## House rules (these are stricter than the original design guidelines)
 
 1. **Logo color.** The full-color logo is used on **white backgrounds only**. On any colored background use a one-color logo: **white** where white text has more contrast (mulberry, black), **black** where black text does (sage, lime, yellow, salmon, orange). Never put the full-color logo on mulberry, black or a photo.
-2. **Spelled-out logo.** Use the horizontal logo, which carries the full name. The CPUF initials wordmark is **not in use for now**.
-3. **Headings** are Bricolage Grotesque Bold. **Body** is Inter. Unbounded is the typeface of the logo only; do not set headings in it.
+2. **Spelled out is the default.** Use the horizontal logo, which carries the full name, unless the name already appears on the page. The four-letter logos (stacked CPUF + map, small-use, initials CPUF alone) are for tight or tall spaces and for pages where the full name is already shown. The full-name wordmark has no map; the map alone (logomark) only where the name is visible nearby.
+3. **Headings** are Bricolage Grotesque Bold. **Body** is Inter. Unbounded Semibold, from the original brand package, is an approved alternate for headings (optical kerning, tracking 0). Never retype the logo.
 4. **Text** on charts and graphics is black or white only. Pick whichever has more contrast with its background. Mulberry backgrounds use white text.
 5. **Series marks** (bars, lines, points) need at least 3:1 contrast against their background. Sequential ramps are exempt at the pale low end: label the values. On white, use only mulberry, green, orange and terracotta as series colors; sage, lime, yellow and gold are too light there.
+
+## Logo types
+
+Six types, each in full-color (where it exists), white and black: spelled out + map (`02 Horizontal Logo`), spelled out with no map (`05 Wordmark/01 Full Name`), map alone (`03 Logomark + Extended/01 Logomark`), CPUF + map stacked (`01 Vertical Logo`), CPUF + map for small sizes (`04 Small Use`), and CPUF alone (`05 Wordmark/02 Initials`). The color rule below decides which color file goes on which background. The designer at `make.html` builds a finished graphic from these, and `make.html#all` shows every logo on every color.
 
 ## Logo files
 
@@ -83,7 +87,6 @@ Ready-made themes:
 ## Do not
 
 - Use the full-color logo on anything but white.
-- Use the CPUF initials wordmark (for now).
-- Set headings in Unbounded, or invent new brand colors or tints beyond the two ramps.
+- Invent new brand colors or tints beyond the two ramps.
 - Put text in a color other than black or white on a chart.
 - Stretch, recolor, outline or add effects to the logo.
