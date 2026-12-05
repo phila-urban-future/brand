@@ -42,6 +42,23 @@ Two of the original styles (sage + yellow on mulberry and on black) predate the 
 
 **Done when** the chart maker offers every group count a style supports, refuses the rest with a clear message, and a color-blind simulation of each style's output passes.
 
+### Proposed palette additions (for Elva to review)
+
+Two new colors would give charts more room without changing any existing color. Jon likes these two; the exact hues are open for Elva to adjust.
+
+| Color | Hex | What it adds |
+|---|---|---|
+| Moss | `#535E2F` | A deep olive green. The single best addition we found: white, black and yellow backgrounds each go from 3 to 4 colors under the strict rules. |
+| Deep teal | `#206173` | The palette's first blue-leaning color. Adds one more color on white, black and yellow when marks are labeled. |
+
+Measured with the same rules as the color-set search (3:1 mark contrast, 1.5:1 lightness gap, color-blind delta E of 20 or more for strict; 1.2:1 and 12 for labeled):
+
+- Strict sets: white, black and yellow go from 3 to 4. Green stays at 2. Terracotta, salmon and mulberry stay at 3.
+- Labeled sets (a label or pattern on every mark): total across the 7 backgrounds goes from 29 to 33.
+- Tried and set aside: a blush tint (`#F9BECF`) and an indigo (`#332A88`). The indigo only helped green, by one color.
+
+Nothing in the tools uses these yet. If Elva approves, add them to `tokens/`, the Vega-Lite, matplotlib, ggplot2 and D3 files, and `chart.html`, then rerun `tools/chart_color_sets.py --write`.
+
 ### Prepare your data (chart maker)
 Filters and reshaping that need no coding, in the browser: year range, keep-rows-where, group and count, pivot a category into columns, percent of total, change since a start year, indexed to 100, rolling average, top N plus Other.
 
