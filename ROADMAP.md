@@ -1,5 +1,7 @@
 # Roadmap
 
+The brand kit (this site) is for our own board members and volunteers: social graphics, slides and charts made from their own material. Anything public-facing that lets outsiders make charts from CPUF's data is a different product and lives elsewhere; see "Public data charts" below.
+
 What the brand kit does not do yet, roughly in the order we expect to do it. Nothing here is promised; it is a shared list so we stop forgetting.
 
 ## Charts
@@ -26,14 +28,39 @@ Two colors pass easily. Each extra color has to clear those checks against every
 ### Prepare your data (chart maker)
 Filters and reshaping that need no coding, in the browser: year range, keep-rows-where, group and count, pivot a category into columns, percent of total, change since a start year, indexed to 100, rolling average, top N plus Other.
 
-### Start from CPUF data (chart maker)
-A menu of chart-ready tables read from the data repositories, with filters built from each table's `catalog.json` and the source line filled in automatically.
-- First table: Pennsylvania bills by year (`pa-legislature-data`, `charts/bills_by_year.csv`).
-- Next: Pennsylvania bills by subject area; Philadelphia City Council bills by year and by area.
-- Each table is built and reviewed in its own data repository. The chart maker never defines a metric.
-
 ### Out of reach without a Claude session
 Maps and district shading, pie charts, new chart types, cleaning messy data, and deciding what a chart should say. The chart maker points to `SKILL.md` for these.
+
+## Public data charts (a separate surface; exploring, not committed)
+
+**The idea.** A site like FRED, where an organization maintains the data and the public builds charts from it. For CPUF that would be a Philly and/or Pennsylvania data site, not the brand kit.
+
+**Why it is not the brand kit chart maker.** The chart maker is for us, and the worst outcome there is an ugly graphic. A public builder puts the CPUF name on charts made by people we do not know, from data we are known for, and readers take those charts as CPUF speaking. Pennsylvania resolutions show the risk: passed resolutions fall from 1,422 (2015-16) to 81 (2021-22) because the Senate stopped adopting commemorative resolutions, not because anything collapsed. Anyone could chart that and call it a trend.
+
+**What FRED gets right.** Its strength is the methodology page on every series (definition, units, source, revisions, last updated), a fixed menu of transformations, and charts that link back to the series page so a screenshot can be checked.
+
+**Guardrails before outsiders can chart our data**
+1. Curated series, not raw tables. Each has a definition, caveats and a named reviewer. "Bills by year" yes; "upload anything" no.
+2. A fixed menu: date range, chamber, per-year or per-session, count or share. No free axis settings, no dual axes, bars start at zero, and a minimum range so a short window cannot fake a trend.
+3. Titles and notes written from the series definition, not by the user. A caveat prints on the chart whenever it applies (a resolutions series always carries the 2021 practice-change note).
+4. Provenance on every chart: source, data version, retrieval date, and a permalink that regenerates the chart from the data.
+5. Clearly not CPUF's own graphics: a "made with CPUF data" treatment that is distinct from our editorial charts and says it is not an endorsement.
+6. Interactive embeds before downloadable images, because an embed keeps the permalink attached. Any image export carries the source and a visible URL.
+7. Pinned data versions, so a chart cannot change silently after it is shared.
+
+**Where it lives.** With the data. `pa-legislature-data` already publishes a site to GitHub Pages; the series definitions and caveats belong in that repository, where they are reviewed in git. The brand kit supplies the look and the chart renderer; each data repository owns its series catalog and methodology. The chart-ready tables are already published there (`charts/bills_by_year.csv` and `charts/catalog.json`).
+
+**Stages**
+1. Now: the brand kit chart maker stays internal.
+2. Next: curated charts on the Pennsylvania data site, authored by us, each with a permalink and a methodology note, starting with bills by year. No user-generated charts, so no risk, and it shows whether anyone wants more.
+3. Later, if there is demand: a limited explorer with the guardrails above, starting with two or three series.
+
+**The real limit is review capacity.** FRED has methodology staff; we are volunteers. Every series is a standing promise to keep it correct, so the number to start with is small.
+
+**Open questions**
+- Who is the audience: journalists, council staff, advocates, the general public?
+- What does one bad chart cost us, and who signs off on a series?
+- Do we want image downloads at all, or only embeds?
 
 ## Designer (make.html)
 - Templates beyond the headline layout: a big number, a quote, an event announcement.
