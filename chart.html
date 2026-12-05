@@ -340,13 +340,27 @@
       labels.push(r[st.lab] === undefined ? '' : r[st.lab]);
       nums.forEach(function (n, k) { vs[k].push(isNaN(n) ? 0 : n); });
     });
+    var names = st.vals.map(function (c) { return table.head[c]; }), other = null, noOther = false, mx = maxSeries();
+    if (vs.length > mx && st.type !== 'dot') {
+      if (st.nfmt === 'percent') { noOther = true; vs = vs.slice(0, mx); names = names.slice(0, mx); }
+      else {
+        var tot = vs.map(function (a) { return a.reduce(function (x, y) { return x + y; }, 0); });
+        var order = tot.map(function (_, k) { return k; }).sort(function (a, b) { return tot[b] - tot[a] || a - b; });
+        var keep = order.slice(0, mx - 1).sort(function (a, b) { return a - b; }), rest = order.slice(mx - 1).sort(function (a, b) { return a - b; });
+        var sum = labels.map(function (_, i) { return rest.reduce(function (t, k) { return t + vs[k][i]; }, 0); });
+        other = rest.map(function (k) { return names[k]; });
+        vs = keep.map(function (k) { return vs[k]; }).concat([sum]); names = keep.map(function (k) { return names[k]; }).concat(['Other']);
+      }
+    }
+    var dotCut = st.type === 'dot' && vs.length > 2;
+    if (dotCut) { vs = vs.slice(0, 2); names = names.slice(0, 2); }
     var idx = labels.map(function (_, i) { return i; });
     if (st.sort !== 'asis' && vs.length && st.type !== 'line') {
       idx.sort(function (a, b) { return st.sort === 'desc' ? vs[0][b] - vs[0][a] : vs[0][a] - vs[0][b]; });
     }
     var cap = (st.type === 'hbar' || st.type === 'dot') ? 30 : 40, total = idx.length, trunc = total > cap;
     idx = idx.slice(0, cap);
-    return { labels: idx.map(function (i) { return labels[i]; }), names: st.vals.map(function (c) { return table.head[c]; }), vals: vs.map(function (a) { return idx.map(function (i) { return a[i]; }); }), total: total, trunc: trunc };
+    return { dotCut: dotCut, other: other, noOther: noOther, labels: idx.map(function (i) { return labels[i]; }), names: names, vals: vs.map(function (a) { return idx.map(function (i) { return a[i]; }); }), total: total, trunc: trunc };
   }
 
   /* ---------- number formatting ---------- */
@@ -634,17 +648,18 @@
   var toastEl = $('toast'), tt;
   function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
 
+  var MAXSEL = 12;
   function maxSeries() { return styleById[st.style].set.length; }
   function buildDataUi() {
     var cols = table.head, sel = $('labcol'); sel.innerHTML = '';
     cols.forEach(function (h, c) { var o = document.createElement('option'); o.value = c; o.textContent = h || ('Column ' + (c + 1)); if (c === st.lab) o.selected = true; sel.appendChild(o); });
     var host = $('valcols'); host.innerHTML = '';
-    $('vallab').textContent = 'Numbers to chart (up to ' + maxSeries() + ' in this style)';
+    $('vallab').textContent = 'Numbers to chart (this style shows ' + maxSeries() + ' groups; pick more and the smallest are combined into Other)';
     var nc = numericCols().filter(function (c) { return c !== st.lab; });
     nc.forEach(function (c) {
       btn(host, 'opt', esc(table.head[c] || ('Column ' + (c + 1))), st.vals.indexOf(c) >= 0, function () {
         var i = st.vals.indexOf(c);
-        if (i >= 0) { if (st.vals.length > 1) st.vals.splice(i, 1); } else { st.vals.push(c); while (st.vals.length > maxSeries()) st.vals.shift(); }
+        if (i >= 0) { if (st.vals.length > 1) st.vals.splice(i, 1); } else { st.vals.push(c); while (st.vals.length > MAXSEL) st.vals.shift(); }
         st.hl = ''; sync();
       });
     });
@@ -669,7 +684,7 @@
     if (canHl) series().labels.forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; if (l === st.hl) o.selected = true; hs.appendChild(o); });
     var sg = $('styles'); sg.innerHTML = '';
     STYLES.forEach(function (x) {
-      var b = btn(sg, 'sty', '<i style="background:' + x.bg + '">' + x.set.map(function (c, j) { return '<u style="background:' + c + ';height:' + [32, 20, 26, 14, 22, 12][j % 6] + 'px"></u>'; }).join('') + '</i><span>' + x.name + '<small>' + x.sub + (x.set.length > 2 ? ' · up to ' + x.set.length + ' groups' : '') + '</small></span>', st.style === x.id, function () { st.style = x.id; var mx = maxSeries(); if (st.vals.length > mx) { st.vals = st.vals.slice(0, mx); toast('This style fits ' + mx + ' groups; showing the first ' + mx + '.'); } sync(); });
+      var b = btn(sg, 'sty', '<i style="background:' + x.bg + '">' + x.set.map(function (c, j) { return '<u style="background:' + c + ';height:' + [32, 20, 26, 14, 22, 12][j % 6] + 'px"></u>'; }).join('') + '</i><span>' + x.name + '<small>' + x.sub + (x.set.length > 2 ? ' · up to ' + x.set.length + ' groups' : '') + '</small></span>', st.style === x.id, function () { st.style = x.id; sync(); });
       b.setAttribute('aria-label', x.name + ' background, ' + x.sets.map(cap).join(', ') + ' marks');
     });
     var f = $('formats'); f.innerHTML = ''; var plat = '', row;
@@ -705,7 +720,9 @@
       if (!S.labels.length || !S.vals.length) { notes.push('Pick a label column and at least one number column.'); ok = false; }
       if (S.trunc) notes.push('Showing the first ' + S.labels.length + ' of ' + S.total + ' rows. A chart this crowded is hard to read; consider a shorter table.');
       if ((st.type === 'bar' || st.type === 'stack') && S.labels.some(function (l) { return mw(l, 21, 500, 'b') > 140; })) notes.push('Long labels: Horizontal bar usually reads better.');
-      if (st.type === 'dot' && S.vals.length > 2) notes.push('A dot plot shows two groups; showing the first two. Use Bar or Line for more.');
+      if (S.other) notes.push('Other adds up ' + S.other.join(', ') + '. That only makes sense for counts and amounts; for averages or rates, pick fewer columns.');
+      if (S.noOther) { notes.push('Percentages cannot be added together, so the smallest groups cannot be combined into Other. This style shows ' + maxSeries() + ' groups; pick that many columns or fewer.'); ok = false; }
+      if (S.dotCut) notes.push('A dot plot shows two groups; showing the first two. Use Bar or Line for more.');
       if (st.type === 'stack' && S.vals.length > 1 && S.vals.some(function (a) { return a.some(function (v) { return v < 0; }); })) notes.push('Stacked bars cannot show negative numbers; showing plain bars.');
       $('verdict').textContent = notes.length ? notes.join(' ') : 'On brand: ' + sty.name + ' background, ' + sty.sets.slice(0, Math.max(2, Math.min(S.vals.length, sty.set.length))).map(cap).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' marks' + (S.vals.length > 2 ? ' (groups 2 and up carry patterns so they stay distinguishable in grayscale and for color-blind readers; keep them when you post)' : '') + ', ' + (sty.text === '#FFFFFF' ? 'white' : 'black') + ' text' + (li ? ', logo in the color the rules require.' : '.');
       ['dlpng', 'dlsvg', 'dlzip'].forEach(function (id) { $(id).disabled = !ok; });
@@ -725,6 +742,7 @@
         s += (S.vals.length > 1 ? S.names[k] + ': ' : '') + 'highest is ' + S.labels[hi] + ' (' + f(a[hi]) + '), lowest is ' + S.labels[lo] + ' (' + f(a[lo]) + '). ';
       });
     }
+    if (S.other) s += 'Other is the combined total of ' + S.other.join(', ') + '. ';
     return s + 'Source: ' + w.src + '.';
   }
   function sync() { buildDataUi(); buildControls(); render(); }
