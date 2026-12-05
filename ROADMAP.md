@@ -31,14 +31,15 @@ Two colors pass easily. Each extra color has to clear those checks against every
 
 Two of the original styles (sage + yellow on mulberry and on black) predate the 1.5:1 lightness rule; the pair is colorblind-safe but close in grayscale and print.
 
-**Decision needed from the crew.** The "labeled" tier relaxes two rules (lightness 1.2:1 instead of 1.5:1, color-blind difference 12 instead of 20). Those colors are distinct for most readers but not reliably in grayscale or with color blindness, so every mark would also need a direct label or a pattern. That is the only way past 3 colors without changing the palette. Adopt it, or stay at 3?
+**Decision (made).** The crew adopted the "labeled" tier. It relaxes two rules (lightness 1.2:1 instead of 1.5:1, color-blind difference 12 instead of 20). Those colors are distinct for most readers but not reliably in grayscale or with color blindness, so every mark also carries a direct label or a pattern. That is the only way past 3 colors without changing the palette.
 
 **Plan from here.**
 1. ~~Search for valid 3-, 4- and 5-color sets on each background.~~ Done.
-2. Decide on the labeled tier (above).
+2. ~~Decide on the labeled tier.~~ Adopted.
 3. For ordered groups (low to high, age bands), add sequential ramps for the colored backgrounds, as the white background already has.
 4. Update every format that carries the styles: the Vega-Lite configs, matplotlib styles, ggplot2 theme, D3 module, and the chart maker, using `tokens/chart-sets.json`.
-5. In the chart maker, allow more than two groups up to what the style supports, and where a style needs labels, draw them (line ends, value labels) or refuse with a clear message; fall back to "top N plus Other".
+5. ~~In the chart maker, allow more than two groups up to what the style supports.~~ Done in `chart.html`: each style takes as many number columns as its labeled set (3 to 6). The first group stays solid and later groups get a pattern (diagonal stripes, dots, horizontal stripes, crosshatch, vertical stripes) in bar, horizontal bar and stacked charts; line charts label each line at its right end; a dot plot stays at two groups. Still to do: refuse or fall back to "top N plus Other" when a table has more groups than a style supports (today the extra columns are simply not selectable).
+6. Still open: the Vega-Lite, matplotlib, ggplot2 and D3 files do not use the sets yet, and sequential ramps for colored backgrounds are not built.
 
 **Done when** the chart maker offers every group count a style supports, refuses the rest with a clear message, and a color-blind simulation of each style's output passes.
 
