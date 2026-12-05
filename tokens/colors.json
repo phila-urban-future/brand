@@ -223,14 +223,14 @@
     "logo-face": {
       "family": "Unbounded",
       "weight": 600,
-      "note": "The logo and wordmark only. Do not retype the logo."
+      "note": "The logo and wordmark, and an approved alternate heading font (Semibold, optical kerning, tracking 0). Do not retype the logo."
     },
     "logo-rule": {
       "white": "logos/02 Horizontal Logo/01 Digital/01 Full-Colour/CPUF_Horizontal_Color.svg",
       "mulberry-or-black-or-any-dark": "logos/02 Horizontal Logo/01 Digital/02 White/CPUF_Horizontal_WhiteFill.svg",
       "light-palette-colors": "logos/02 Horizontal Logo/01 Digital/03 Black/CPUF_Horizontal_BlackFill.svg",
       "rule": "Full-color logo on white only. On any colored background use the one-color logo: white if white text has more contrast (mulberry, black), black if black text does (sage, lime, yellow, salmon, orange). House rule, stricter than the original guidelines.",
-      "initials-wordmark": "Not in use for now. Use the spelled-out logo."
+      "initials-wordmark": "Allowed: for tight or tall spaces, or where the full name already appears. Spelled out is the default."
     }
   }
 }
