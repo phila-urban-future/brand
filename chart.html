@@ -663,16 +663,19 @@
   /* ---------- data input ---------- */
   function setData(text) { table = parseTable(text); guessCols(); sync(); }
   var dtimer;
-  $('data').addEventListener('input', function () { clearTimeout(dtimer); dtimer = setTimeout(function () { setData($('data').value); }, 350); });
+  $('data').addEventListener('input', function () { clearTimeout(dtimer); dtimer = setTimeout(function () { if ($('data').value.trim() !== EXAMPLE) clearExampleWords(); setData($('data').value); }, 350); });
   $('file').addEventListener('change', function (e) {
     var f = e.target.files[0]; if (!f) return;
     if (f.size > 2e6) { toast('That file is over 2 MB. Use a smaller table.'); return; }
-    var r = new FileReader(); r.onload = function () { $('data').value = r.result; setData(r.result); toast('Loaded ' + f.name); }; r.readAsText(f);
+    var r = new FileReader(); r.onload = function () { $('data').value = r.result; clearExampleWords(); setData(r.result); toast('Loaded ' + f.name + '. Add your title and source.'); }; r.readAsText(f);
   });
+  var EXW = { title: 'Example title: say what the chart shows', sub: 'A one-line detail about the numbers', src: 'Example numbers, not real data' };
   function loadExample() {
-    $('data').value = EXAMPLE; $('title').value = 'Example title: say what the chart shows'; $('sub').value = 'A one-line detail about the numbers'; $('src').value = 'Example numbers, not real data'; $('axlab').value = '';
+    $('data').value = EXAMPLE; $('title').value = EXW.title; $('sub').value = EXW.sub; $('src').value = EXW.src; $('axlab').value = '';
     setData(EXAMPLE);
   }
+  // Once the data is no longer the example, the example words must go too, so "Example numbers, not real data" never ships on a real chart.
+  function clearExampleWords() { ['title', 'sub', 'src'].forEach(function (k) { if ($(k).value === EXW[k]) $(k).value = ''; }); }
   $('example').addEventListener('click', loadExample);
   $('labcol').addEventListener('change', function () { st.lab = +$('labcol').value; st.vals = numericCols().filter(function (c) { return c !== st.lab; }).slice(0, 2); st.hl = ''; sync(); });
   $('hl').addEventListener('change', function () { st.hl = $('hl').value; render(); });
