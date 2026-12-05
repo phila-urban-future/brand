@@ -131,6 +131,7 @@
       <p class="hint" id="bghint">Text and the one-color logo switch between black and white automatically, whichever reads best.</p>
       <div class="swatches" id="bgs" role="group" aria-label="Background color"></div>
       <div class="group"><b>Map detail</b><div class="opts" id="mapopt" role="group" aria-label="Map background detail"></div>
+        <div class="opts" id="mappos" style="margin-top:8px" role="group" aria-label="Map position"></div>
         <p class="hint" style="margin:6px 0 0">A faint copy of the map grid behind everything, bleeding off the top right. Works on every color.</p></div>
     </section>
 
@@ -240,7 +241,7 @@
   }
 
   /* ---------- state ---------- */
-  var st = { fmt: 'ig-square', bg: 'mulberry', logo: 'horizontal', pos: 'top', size: 'm', hfont: 'bricolage', hcolor: 'default', map: 'off' };
+  var st = { fmt: 'ig-square', bg: 'mulberry', logo: 'horizontal', pos: 'top', size: 'm', hfont: 'bricolage', hcolor: 'default', map: 'off', mapPos: 'auto' };
   // The map grid graphic used as a faint background detail, as on the vision page. White fill on colors, black fill on white.
   var MAPFILE = { white: '03 Logomark + Extended/02 Extended Logo/01 Digital/02 White/CPUF_Extended_WhiteFill.svg', black: '03 Logomark + Extended/02 Extended Logo/01 Digital/03 Black/CPUF_Extended_BlackFill.svg' };
   var PAIRS = {}; // background id -> [{fg, ratio, tier}]
@@ -353,8 +354,15 @@
       var white = bg.toUpperCase() === '#FFFFFF', dark = lum(bg) < 0.2;
       var mf = white ? MAPFILE.black : MAPFILE.white;
       out.map = { file: mf, alpha: white ? 0.06 : (dark ? 0.09 : 0.24), ar: mapAr };
-      var mh = 1.25 * H, mw = mh * mapAr; mw = Math.max(mw, 0.55 * W); mw = Math.min(mw, 1.1 * W); mh = mw / mapAr;
-      out.map.w = mw; out.map.h = mh; out.map.x = W - mw + 0.08 * W; out.map.y = -0.1 * H;
+      var pos = s.mapPos === 'auto' ? (W / H > 2.5 ? 'center' : 'tr') : s.mapPos; // long, short banners show the middle of the grid; everything else bleeds off the top right
+      var mh, mw;
+      if (pos === 'tr') { mh = 1.25 * H; mw = Math.min(Math.max(mh * mapAr, 0.55 * W), 1.1 * W); mh = mw / mapAr; out.map.x = W - mw + 0.08 * W; out.map.y = -0.1 * H; }
+      else if (pos === 'br') { mh = 1.25 * H; mw = Math.min(Math.max(mh * mapAr, 0.55 * W), 1.1 * W); mh = mw / mapAr; out.map.x = W - mw + 0.08 * W; out.map.y = H - mh + 0.1 * H; }
+      else { // centered: wide formats show the middle of the grid; tall formats fill the width and sit in the middle
+        if (W / H > 2.5) { mw = 0.7 * W; } else { mw = Math.max(1.3 * W, 0.62 * H * mapAr); }
+        mh = mw / mapAr; out.map.x = (W - mw) / 2; out.map.y = (H - mh) / 2;
+      }
+      out.map.w = mw; out.map.h = mh; out.mapPos = pos;
     }
     return out;
   }
@@ -425,6 +433,8 @@
   function buildMap() {
     var m = $('mapopt'); m.innerHTML = '';
     [['off', 'None'], ['on', 'Faint map']].forEach(function (p) { btn(m, 'opt', p[1], st.map === p[0], function () { st.map = p[0]; sync(); }); });
+    var mp = $('mappos'); mp.innerHTML = ''; mp.style.display = st.map === 'on' ? '' : 'none';
+    [['auto', 'Best for this size'], ['tr', 'Top right'], ['center', 'Centered'], ['br', 'Bottom right']].forEach(function (p) { btn(mp, 'opt', p[1], st.mapPos === p[0], function () { st.mapPos = p[0]; sync(); }); });
   }
   function buildLogos() {
     var host = $('logos'); host.innerHTML = '';
@@ -468,7 +478,7 @@
     Promise.all([loadSvg(file), loadImg(file), fontsReady(), mfile ? loadSvg(mfile) : null, mfile ? loadImg(mfile) : null]).then(function (r) {
       if (my !== token) return;
       mapImg = r[4]; mapSvgText = r[3] ? r[3].text : '';
-      var L = compute({ fmt: st.fmt, bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, headline: $('headline').value, sub: $('sub').value, small: $('small').value }, r[0], r[3] ? r[3].vw / r[3].vh : 1);
+      var L = compute({ fmt: st.fmt, bg: st.bg, logo: st.logo, pos: st.pos, size: st.size, hfont: st.hfont, hcolor: st.hcolor, map: st.map, headline: $('headline').value, sub: $('sub').value, small: $('small').value, mapPos: st.mapPos }, r[0], r[3] ? r[3].vw / r[3].vh : 1);
       draw($('cv'), L, r[1], 1); current = { L: L, svg: r[0] };
       var f = L.fmt;
       $('pmeta').innerHTML = '<b>' + f.platform + ' · ' + f.name + '</b> · ' + f.w + ' × ' + f.h + ' px. ' + f.note;
