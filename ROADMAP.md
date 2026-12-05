@@ -16,12 +16,29 @@ What the brand kit does not do yet, roughly in the order we expect to do it. Not
 
 Two colors pass easily. Each extra color has to clear those checks against every color already chosen, and on a colored background there are few that do. Green has only two valid pairs.
 
-**Plan.**
-1. Re-run the search for sets of 3, 4 and 5 colors on each of the eight backgrounds. Keep the sets that pass; publish the number of colors each style supports. Expect 3 on most backgrounds and fewer on green; 5 or more probably only on white.
-2. For ordered groups (low to high, age bands), add sequential ramps for the colored backgrounds, as the white background already has.
-3. Where a style cannot reach the number of groups, the chart maker says so and offers the fallbacks: direct labels on the marks instead of a legend, shape or pattern in addition to color, or "top N plus Other".
-4. Update every format that carries the styles: the Vega-Lite configs, matplotlib styles, ggplot2 theme, D3 module, `tokens/`, and the chart maker. Add the new combinations to `tokens/pairings.json` with their checked numbers.
-5. Lift the two-column limit in the chart maker once a style has enough colors.
+**What the search found (step 1, done).** `tools/chart_color_sets.py` searches every combination of the 11 brand colors on each chart background and writes `tokens/chart-sets.json`. Under the rules the two-color styles were chosen with, **no background supports more than 3 colors**, and green supports only 2. The limit is the palette, not the tool: after removing colors too close to the background, only 3 to 9 remain, and few are far enough apart from each other.
+
+| Style | Colors that pass every rule (strict) | With a label or pattern on every mark (labeled) |
+|---|---|---|
+| White | mulberry, green, black | + orange, terracotta (5) |
+| Mulberry, sage + yellow | none: sage and yellow are 1.44:1 apart | + orange, white (4) |
+| Mulberry, lime + orange | lime, orange, gold | 3 |
+| Black, sage + yellow | none: same pair | + terracotta, white, green, orange (6) |
+| Terracotta | white, salmon, black | 3 |
+| Green | yellow, black (2) | + white (3) |
+| Yellow | mulberry, green, black | + terracotta (4) |
+| Salmon | mulberry, terracotta, black | 3 |
+
+Two of the original styles (sage + yellow on mulberry and on black) predate the 1.5:1 lightness rule; the pair is colorblind-safe but close in grayscale and print.
+
+**Decision needed from the crew.** The "labeled" tier relaxes two rules (lightness 1.2:1 instead of 1.5:1, color-blind difference 12 instead of 20). Those colors are distinct for most readers but not reliably in grayscale or with color blindness, so every mark would also need a direct label or a pattern. That is the only way past 3 colors without changing the palette. Adopt it, or stay at 3?
+
+**Plan from here.**
+1. ~~Search for valid 3-, 4- and 5-color sets on each background.~~ Done.
+2. Decide on the labeled tier (above).
+3. For ordered groups (low to high, age bands), add sequential ramps for the colored backgrounds, as the white background already has.
+4. Update every format that carries the styles: the Vega-Lite configs, matplotlib styles, ggplot2 theme, D3 module, and the chart maker, using `tokens/chart-sets.json`.
+5. In the chart maker, allow more than two groups up to what the style supports, and where a style needs labels, draw them (line ends, value labels) or refuse with a clear message; fall back to "top N plus Other".
 
 **Done when** the chart maker offers every group count a style supports, refuses the rest with a clear message, and a color-blind simulation of each style's output passes.
 
