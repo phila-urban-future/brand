@@ -113,9 +113,8 @@
   .sty { font: inherit; text-align: left; border: 1.5px solid var(--line); background: var(--white); cursor: pointer; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
   .sty:hover { border-color: var(--ink); }
   .sty[aria-pressed="true"] { border-color: var(--mulberry); box-shadow: inset 0 0 0 1.5px var(--mulberry); }
-  .sty i { display: flex; align-items: flex-end; gap: 6px; height: 54px; padding: 8px 10px 0; }
-  .sty i u { display: block; width: 18px; text-decoration: none; }
-  .sty i u:nth-child(1) { height: 32px; } .sty i u:nth-child(2) { height: 20px; }
+  .sty i { display: flex; align-items: flex-end; gap: 4px; height: 54px; padding: 8px 10px 0; }
+  .sty i u { display: block; width: 14px; text-decoration: none; }
   .sty span { padding: 6px 9px 8px; font-size: 13px; line-height: 1.25; }
   .sty span small { display: block; color: var(--muted); font-size: 11.5px; }
   .btn:disabled { opacity: .45; cursor: not-allowed; } .btn:disabled:hover { background: var(--mulberry); }
@@ -158,7 +157,7 @@
       </div>
       <p class="hint" id="dstat" style="margin-top:8px" aria-live="polite"></p>
       <div class="group"><b>Label column</b><select id="labcol"></select></div>
-      <div class="group"><b>Numbers to chart (up to 2)</b><div class="opts" id="valcols" role="group" aria-label="Number columns"></div></div>
+      <div class="group"><b id="vallab">Numbers to chart</b><div class="opts" id="valcols" role="group" aria-label="Number columns"></div></div>
     </section>
 
     <section class="step" aria-labelledby="s2"><h3 id="s2"><span>2</span> Chart</h3>
@@ -226,6 +225,19 @@
     { id: 'yellow-mulberry-green', name: 'Yellow', sub: 'mulberry + green', bg: P.yellow, text: '#000000', series: [P.mulberry, P.green], sn: ['Mulberry', 'Green'] },
     { id: 'salmon-mulberry-terracotta', name: 'Salmon', sub: 'mulberry + terracotta', bg: P.salmon, text: '#000000', series: [P.mulberry, P.terracotta], sn: ['Mulberry', 'Terracotta'] }
   ];
+  var SETS = {
+    'white-mulberry': ["mulberry", "green", "black", "orange", "terracotta"],
+    'mulberry-sage-yellow': ["sage", "yellow", "orange", "white"],
+    'mulberry-lime-orange': ["lime", "orange", "gold"],
+    'black-sage-yellow': ["sage", "yellow", "terracotta", "white", "green", "orange"],
+    'terracotta-white-salmon': ["white", "salmon", "black"],
+    'green-black-yellow': ["yellow", "black", "white"],
+    'yellow-mulberry-green': ["mulberry", "green", "black", "terracotta"],
+    'salmon-mulberry-terracotta': ["mulberry", "terracotta", "black"]
+  };
+  /* Each style's colors, labeled tier (tokens/chart-sets.json): the first two are the crew's pair; groups 3 and up are told apart by pattern. */
+  STYLES.forEach(function (s) { s.sets = SETS[s.id]; s.set = s.sets.map(function (n) { return P[n]; }); });
+  function cap(n) { return n.charAt(0).toUpperCase() + n.slice(1); }
   var styleById = {}; STYLES.forEach(function (s) { styleById[s.id] = s; });
 
   var FORMATS = [
@@ -409,7 +421,7 @@
   /* ---------- chart layout: builds a list of drawing ops ---------- */
   function build(fmt, sty, S, words, logoInfo) {
     var W = fmt.w, H = fmt.h, u = Math.sqrt(W * H) / 1100, ops = [];
-    var tx = sty.text, ser = sty.series;
+    var tx = sty.text, ser = sty.set;
     var m = Math.round(Math.max(24, 0.055 * Math.min(W, H))), top = m + (fmt.safeTop || 0), bot = H - m - (fmt.safeBottom || 0);
     ops.push({ k: 'rect', x: 0, y: 0, w: W, h: H, fill: sty.bg });
     function text(x, y, t, px, wt, f, fill, anchor, alpha) { ops.push({ k: 'text', x: x, y: y, t: t, px: px, wt: wt, f: f, fill: fill || tx, anchor: anchor || 'start', alpha: alpha === undefined ? 1 : alpha }); }
@@ -438,19 +450,26 @@
     // chart box
     var bx = m, bw = W - 2 * m, by = y + 10 * u, bh = footTop - 16 * u - by;
     if (bh < 80) bh = 80;
-    var lpx = Math.round(21 * u), vpx = Math.round(20 * u), n = S.labels.length, ns = Math.min(S.vals.length, 2);
+    var lpx = Math.round(21 * u), vpx = Math.round(20 * u), n = S.labels.length, ns = Math.min(S.vals.length, ser.length, words.type === 'dot' ? 2 : 99);
     if (!n || !ns) return { ops: ops, W: W, H: H, bg: sty.bg };
+    var PATS = ['d', 'o', 'h', 'x', 'v'];
+    var bar = function (x, y, w, h, k, fill) {
+      ops.push({ k: 'rect', x: x, y: y, w: w, h: h, fill: fill });
+      if (ns > 2 && words.type !== 'line' && k > 0 && w > 3 && h > 3) ops.push({ k: 'pat', x: x, y: y, w: w, h: h, p: PATS[(k - 1) % PATS.length], color: textOn(fill), s: Math.max(5, 7 * u), lw: Math.max(1.2, 1.6 * u) });
+    };
     var line = function (x1, y1, x2, y2, a, w) { ops.push({ k: 'line', x1: x1, y1: y1, x2: x2, y2: y2, stroke: tx, w: w || Math.max(1, u), alpha: a }); };
 
     if (words.axlab) { text(bx, by + lpx, words.axlab, lpx, 600, 'b'); by += lpx * 1.5; bh -= lpx * 1.5; }
     if (ns > 1) {
-      var lx = bx, ly = by + lpx * 0.5;
+      var lx = bx, ly = by + lpx * 0.5, rowH = lpx * 1.9, rows = 1;
       for (var k = 0; k < ns; k++) {
-        ops.push({ k: 'rect', x: lx, y: ly - lpx * 0.45, w: lpx * 0.9, h: lpx * 0.9, fill: ser[k] });
-        var nm = S.names[k]; text(lx + lpx * 1.3, ly + lpx * 0.36, nm, lpx, 500, 'b');
-        lx += lpx * 1.3 + mw(nm, lpx, 500, 'b') + lpx * 1.6;
+        var nm = S.names[k], itemW = lpx * 1.3 + mw(nm, lpx, 500, 'b');
+        if (lx > bx && lx + itemW > bx + bw) { lx = bx; ly += rowH; rows++; }
+        bar(lx, ly - lpx * 0.45, lpx * 0.9, lpx * 0.9, k, ser[k]);
+        text(lx + lpx * 1.3, ly + lpx * 0.36, nm, lpx, 500, 'b');
+        lx += itemW + lpx * 1.6;
       }
-      by += lpx * 1.9; bh -= lpx * 1.9;
+      by += rowH * (rows - 1) + lpx * 1.9; bh -= rowH * (rows - 1) + lpx * 1.9;
     }
     var fm = function (v, step) { return fmtNum(v, words.nfmt, step); };
     var colorFor = function (k, i) { return (ns === 1 && words.hl && S.labels[i] === words.hl) ? ser[1] : ser[k]; };
@@ -458,7 +477,7 @@
     var type = words.type;
     if (type === 'stack' && ns > 1 && all.some(function (v) { return v < 0; })) type = 'bar';
     var sc;
-    if (type === 'stack' && ns > 1) { var tot = S.labels.map(function (_, i) { return S.vals[0][i] + S.vals[1][i]; }); sc = niceScale(0, Math.max.apply(null, tot), true); }
+    if (type === 'stack' && ns > 1) { var tot = S.labels.map(function (_, i) { var t = 0; for (var q = 0; q < ns; q++) t += S.vals[q][i]; return t; }); sc = niceScale(0, Math.max.apply(null, tot), true); }
     else sc = niceScale(Math.min.apply(null, all), Math.max.apply(null, all), type === 'line' ? words.zero : true);
 
     if (type === 'hbar' || type === 'dot') {
@@ -478,7 +497,7 @@
           var th = Math.min(slot * 0.7 / ns, 54 * u);
           for (var k = 0; k < ns; k++) {
             var v = S.vals[k][i], ty = cy - th * ns / 2 + k * th, a = xv(Math.min(0, v)), b2 = xv(Math.max(0, v));
-            ops.push({ k: 'rect', x: a, y: ty, w: Math.max(1, b2 - a), h: th - (ns > 1 ? 2 * u : 0), fill: colorFor(k, i) });
+            bar(a, ty, Math.max(1, b2 - a), th - (ns > 1 ? 2 * u : 0), k, colorFor(k, i));
             text(v >= 0 ? b2 + 8 * u : a - 8 * u, ty + th / 2 + vpx * 0.34, fm(v, sc.step), vpx, 600, 'b', tx, v >= 0 ? 'start' : 'end');
           }
         } else {
@@ -497,7 +516,9 @@
 
     // vertical bar / stacked / line
     var tickW = 0; sc.ticks.forEach(function (t) { tickW = Math.max(tickW, mw(fm(t, sc.step), Math.round(lpx * 0.9), 400, 'b')); });
-    var x0v = bx + tickW + 12 * u, x1v = bx + bw, y0v = by + vpx, y1v = by + bh - lpx * 2.1;
+    var endRes = 0;
+    if (type === 'line' && ns > 2) { for (var q2 = 0; q2 < ns; q2++) endRes = Math.max(endRes, mw(S.names[q2] + ' ' + fm(S.vals[q2][n - 1], sc.step), vpx, 600, 'b')); endRes = Math.min(endRes, bw * 0.3) + 14 * u; }
+    var x0v = bx + tickW + 12 * u, x1v = bx + bw - endRes, y0v = by + vpx, y1v = by + bh - lpx * 2.1;
     var yv = function (v) { return y1v - (v - sc.lo) / (sc.hi - sc.lo) * (y1v - y0v); };
     sc.ticks.forEach(function (t) {
       line(x0v, yv(t), x1v, yv(t), 0.16); text(x0v - 8 * u, yv(t) + lpx * 0.3, fm(t, sc.step), Math.round(lpx * 0.9), 400, 'b', tx, 'end');
@@ -506,25 +527,36 @@
     var every = Math.max(1, Math.ceil((maxL + 10 * u) / slotW));
     S.labels.forEach(function (l, i) { if (i % every === 0) text(x0v + slotW * (i + 0.5), y1v + lpx * 1.45, l, lpx, 500, 'b', tx, 'middle'); });
     if (type === 'line') {
+      var ends = [];
       for (var kk = 0; kk < ns; kk++) {
         var pts = S.vals[kk].map(function (v, i) { return [x0v + slotW * (i + 0.5), yv(v)]; });
         ops.push({ k: 'poly', pts: pts, stroke: ser[kk], w: 4 * u });
         if (n <= 30) pts.forEach(function (p) { ops.push({ k: 'circle', x: p[0], y: p[1], r: 5.5 * u, fill: ser[kk] }); });
         var lastP = pts[pts.length - 1], first = pts[0];
+        if (ns > 2) { ends.push({ k: kk, x: lastP[0], y: lastP[1] }); continue; }
         text(lastP[0], lastP[1] - 12 * u, fm(S.vals[kk][n - 1], sc.step), vpx, 600, 'b', tx, 'end');
         if (n > 2) text(first[0], first[1] - 12 * u, fm(S.vals[kk][0], sc.step), vpx, 600, 'b', tx, 'start');
+      }
+      if (ns > 2) {
+        ends.sort(function (a, b) { return a.y - b.y; });
+        var gap = vpx * 1.2; ends.forEach(function (e, i) { e.ly = i && e.y < ends[i - 1].ly + gap ? ends[i - 1].ly + gap : e.y; });
+        ends.forEach(function (e) { text(e.x + 12 * u, e.ly + vpx * 0.34, clip(S.names[e.k] + ' ' + fm(S.vals[e.k][n - 1], sc.step), vpx, 600, 'b', x1v + endRes - e.x - 14 * u), vpx, 600, 'b', tx, 'start'); });
       }
     } else if (type === 'stack' && ns > 1) {
       var bwid = Math.min(slotW * 0.7, 120 * u);
       S.labels.forEach(function (l, i) {
-        var cx = x0v + slotW * (i + 0.5), a = S.vals[0][i], b2 = S.vals[1][i];
-        ops.push({ k: 'rect', x: cx - bwid / 2, y: yv(a), w: bwid, h: yv(0) - yv(a), fill: ser[0] });
-        ops.push({ k: 'rect', x: cx - bwid / 2, y: yv(a + b2), w: bwid, h: yv(a) - yv(a + b2), fill: ser[1] });
-        [[a, 0, ser[0]], [b2, a, ser[1]]].forEach(function (s) {
-          var hh = yv(s[1]) - yv(s[1] + s[0]), t = fm(s[0], sc.step);
-          if (hh > vpx * 1.6 && mw(t, vpx, 600, 'b') < bwid - 4 * u) text(cx, yv(s[1] + s[0] / 2) + vpx * 0.34, t, vpx, 600, 'b', textOn(s[2]), 'middle');
-        });
-        if (n <= 20) text(cx, yv(a + b2) - 8 * u, fm(a + b2, sc.step), vpx, 600, 'b', tx, 'middle');
+        var cx = x0v + slotW * (i + 0.5), cum = 0;
+        for (var k3 = 0; k3 < ns; k3++) {
+          var vv = S.vals[k3][i], hh = yv(cum) - yv(cum + vv), t = fm(vv, sc.step);
+          bar(cx - bwid / 2, yv(cum + vv), bwid, hh, k3, ser[k3]);
+          var tw = mw(t, vpx, 600, 'b');
+          if (hh > vpx * 1.6 && tw < bwid - 4 * u) {
+            if (ns > 2 && k3 > 0) ops.push({ k: 'rect', x: cx - tw / 2 - 3 * u, y: yv(cum + vv / 2) - vpx * 0.6, w: tw + 6 * u, h: vpx * 1.2, fill: ser[k3] });
+            text(cx, yv(cum + vv / 2) + vpx * 0.34, t, vpx, 600, 'b', textOn(ser[k3]), 'middle');
+          }
+          cum += vv;
+        }
+        if (n <= 20) text(cx, yv(cum) - 8 * u, fm(cum, sc.step), vpx, 600, 'b', tx, 'middle');
       });
     } else {
       var gw = Math.min(slotW * 0.76, 140 * u * ns), bw1 = gw / ns, maxV = 0;
@@ -533,7 +565,7 @@
       S.labels.forEach(function (l, i) {
         for (var k = 0; k < ns; k++) {
           var v = S.vals[k][i], bxx = x0v + slotW * i + (slotW - gw) / 2 + k * bw1, top2 = Math.min(yv(v), yv(0)), hh = Math.abs(yv(v) - yv(0));
-          ops.push({ k: 'rect', x: bxx, y: top2, w: bw1 - (ns > 1 ? 2 * u : 0), h: Math.max(1, hh), fill: colorFor(k, i) });
+          bar(bxx, top2, bw1 - (ns > 1 ? 2 * u : 0), Math.max(1, hh), k, colorFor(k, i));
           if (showVals) text(bxx + (bw1 - (ns > 1 ? 2 * u : 0)) / 2, v >= 0 ? top2 - 8 * u : top2 + hh + vpx + 4 * u, fm(v, sc.step), vpx, 600, 'b', tx, 'middle');
         }
       });
@@ -543,12 +575,27 @@
   }
 
   /* ---------- drawing ---------- */
+  function patGeom(o) {
+    var L = [], D = [], x = o.x, y = o.y, w = o.w, h = o.h, s = o.s, i;
+    if (o.p === 'd' || o.p === 'x') for (i = x - h; i < x + w; i += s) L.push([i, y + h, i + h, y]);
+    if (o.p === 'x') for (i = x - h; i < x + w; i += s) L.push([i, y, i + h, y + h]);
+    if (o.p === 'h') for (i = y + s / 2; i < y + h; i += s) L.push([x, i, x + w, i]);
+    if (o.p === 'v') for (i = x + s / 2; i < x + w; i += s) L.push([i, y, i, y + h]);
+    if (o.p === 'o') for (i = x + s / 2; i < x + w; i += s) for (var j = y + s / 2; j < y + h; j += s) D.push([i, j]);
+    return { lines: L, dots: D, r: s * 0.24 };
+  }
   function drawCanvas(cv, L, logoImg) {
     cv.width = L.W; cv.height = L.H;
     var c = cv.getContext('2d'); c.imageSmoothingQuality = 'high'; c.lineJoin = 'round'; c.lineCap = 'butt';
     L.ops.forEach(function (o) {
       c.globalAlpha = o.alpha === undefined ? 1 : o.alpha;
       if (o.k === 'rect') { c.fillStyle = o.fill; c.fillRect(o.x, o.y, o.w, o.h); }
+      else if (o.k === 'pat') {
+        var g = patGeom(o); c.save(); c.beginPath(); c.rect(o.x, o.y, o.w, o.h); c.clip(); c.globalAlpha = 0.75; c.strokeStyle = o.color; c.fillStyle = o.color; c.lineWidth = o.lw;
+        g.lines.forEach(function (l) { c.beginPath(); c.moveTo(l[0], l[1]); c.lineTo(l[2], l[3]); c.stroke(); });
+        g.dots.forEach(function (d) { c.beginPath(); c.arc(d[0], d[1], g.r, 0, 6.2832); c.fill(); });
+        c.restore();
+      }
       else if (o.k === 'line') { c.strokeStyle = o.stroke; c.lineWidth = o.w; c.beginPath(); c.moveTo(o.x1, o.y1); c.lineTo(o.x2, o.y2); c.stroke(); }
       else if (o.k === 'poly') { c.strokeStyle = o.stroke; c.lineWidth = o.w; c.beginPath(); o.pts.forEach(function (p, i) { if (i) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); }
       else if (o.k === 'circle') { c.fillStyle = o.fill; c.beginPath(); c.arc(o.x, o.y, o.r, 0, 6.2832); c.fill(); }
@@ -559,10 +606,17 @@
   }
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function toSvg(L) {
-    var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">\n';
+    var pid = 0, out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + L.W + '" height="' + L.H + '" viewBox="0 0 ' + L.W + ' ' + L.H + '">\n';
     L.ops.forEach(function (o) {
       var op = o.alpha !== undefined && o.alpha !== 1 ? ' opacity="' + o.alpha + '"' : '';
       if (o.k === 'rect') out += '<rect x="' + o.x.toFixed(1) + '" y="' + o.y.toFixed(1) + '" width="' + o.w.toFixed(1) + '" height="' + o.h.toFixed(1) + '" fill="' + o.fill + '"/>\n';
+      else if (o.k === 'pat') {
+        var g = patGeom(o), id = 'p' + (pid++);
+        out += '<clipPath id="' + id + '"><rect x="' + o.x.toFixed(1) + '" y="' + o.y.toFixed(1) + '" width="' + o.w.toFixed(1) + '" height="' + o.h.toFixed(1) + '"/></clipPath><g clip-path="url(#' + id + ')" opacity="0.75" stroke="' + o.color + '" stroke-width="' + o.lw.toFixed(1) + '" fill="' + o.color + '">';
+        g.lines.forEach(function (l) { out += '<line x1="' + l[0].toFixed(1) + '" y1="' + l[1].toFixed(1) + '" x2="' + l[2].toFixed(1) + '" y2="' + l[3].toFixed(1) + '"/>'; });
+        g.dots.forEach(function (d) { out += '<circle stroke="none" cx="' + d[0].toFixed(1) + '" cy="' + d[1].toFixed(1) + '" r="' + g.r.toFixed(1) + '"/>'; });
+        out += '</g>\n';
+      }
       else if (o.k === 'line') out += '<line x1="' + o.x1.toFixed(1) + '" y1="' + o.y1.toFixed(1) + '" x2="' + o.x2.toFixed(1) + '" y2="' + o.y2.toFixed(1) + '" stroke="' + o.stroke + '" stroke-width="' + o.w.toFixed(1) + '"' + op + '/>\n';
       else if (o.k === 'poly') out += '<polyline fill="none" stroke-linejoin="round" stroke="' + o.stroke + '" stroke-width="' + o.w.toFixed(1) + '" points="' + o.pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>\n';
       else if (o.k === 'circle') out += '<circle cx="' + o.x.toFixed(1) + '" cy="' + o.y.toFixed(1) + '" r="' + o.r.toFixed(1) + '" fill="' + o.fill + '"/>\n';
@@ -580,15 +634,17 @@
   var toastEl = $('toast'), tt;
   function toast(m) { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toastEl.classList.remove('on'); }, 1800); }
 
+  function maxSeries() { return styleById[st.style].set.length; }
   function buildDataUi() {
     var cols = table.head, sel = $('labcol'); sel.innerHTML = '';
     cols.forEach(function (h, c) { var o = document.createElement('option'); o.value = c; o.textContent = h || ('Column ' + (c + 1)); if (c === st.lab) o.selected = true; sel.appendChild(o); });
     var host = $('valcols'); host.innerHTML = '';
+    $('vallab').textContent = 'Numbers to chart (up to ' + maxSeries() + ' in this style)';
     var nc = numericCols().filter(function (c) { return c !== st.lab; });
     nc.forEach(function (c) {
       btn(host, 'opt', esc(table.head[c] || ('Column ' + (c + 1))), st.vals.indexOf(c) >= 0, function () {
         var i = st.vals.indexOf(c);
-        if (i >= 0) { if (st.vals.length > 1) st.vals.splice(i, 1); } else { st.vals.push(c); if (st.vals.length > 2) st.vals.shift(); }
+        if (i >= 0) { if (st.vals.length > 1) st.vals.splice(i, 1); } else { st.vals.push(c); while (st.vals.length > maxSeries()) st.vals.shift(); }
         st.hl = ''; sync();
       });
     });
@@ -613,8 +669,8 @@
     if (canHl) series().labels.forEach(function (l) { var o = document.createElement('option'); o.value = l; o.textContent = l; if (l === st.hl) o.selected = true; hs.appendChild(o); });
     var sg = $('styles'); sg.innerHTML = '';
     STYLES.forEach(function (x) {
-      var b = btn(sg, 'sty', '<i style="background:' + x.bg + '"><u style="background:' + x.series[0] + '"></u><u style="background:' + x.series[1] + '"></u></i><span>' + x.name + '<small>' + x.sub + '</small></span>', st.style === x.id, function () { st.style = x.id; sync(); });
-      b.setAttribute('aria-label', x.name + ' background, ' + x.sn[0] + ' and ' + x.sn[1] + ' marks');
+      var b = btn(sg, 'sty', '<i style="background:' + x.bg + '">' + x.set.map(function (c, j) { return '<u style="background:' + c + ';height:' + [32, 20, 26, 14, 22, 12][j % 6] + 'px"></u>'; }).join('') + '</i><span>' + x.name + '<small>' + x.sub + (x.set.length > 2 ? ' · up to ' + x.set.length + ' groups' : '') + '</small></span>', st.style === x.id, function () { st.style = x.id; var mx = maxSeries(); if (st.vals.length > mx) { st.vals = st.vals.slice(0, mx); toast('This style fits ' + mx + ' groups; showing the first ' + mx + '.'); } sync(); });
+      b.setAttribute('aria-label', x.name + ' background, ' + x.sets.map(cap).join(', ') + ' marks');
     });
     var f = $('formats'); f.innerHTML = ''; var plat = '', row;
     FORMATS.forEach(function (x) {
@@ -649,8 +705,9 @@
       if (!S.labels.length || !S.vals.length) { notes.push('Pick a label column and at least one number column.'); ok = false; }
       if (S.trunc) notes.push('Showing the first ' + S.labels.length + ' of ' + S.total + ' rows. A chart this crowded is hard to read; consider a shorter table.');
       if ((st.type === 'bar' || st.type === 'stack') && S.labels.some(function (l) { return mw(l, 21, 500, 'b') > 140; })) notes.push('Long labels: Horizontal bar usually reads better.');
+      if (st.type === 'dot' && S.vals.length > 2) notes.push('A dot plot shows two groups; showing the first two. Use Bar or Line for more.');
       if (st.type === 'stack' && S.vals.length > 1 && S.vals.some(function (a) { return a.some(function (v) { return v < 0; }); })) notes.push('Stacked bars cannot show negative numbers; showing plain bars.');
-      $('verdict').textContent = notes.length ? notes.join(' ') : 'On brand: ' + sty.name + ' background, ' + sty.sn[0] + ' and ' + sty.sn[1] + ' marks, ' + (sty.text === '#FFFFFF' ? 'white' : 'black') + ' text' + (li ? ', logo in the color the rules require.' : '.');
+      $('verdict').textContent = notes.length ? notes.join(' ') : 'On brand: ' + sty.name + ' background, ' + sty.sets.slice(0, Math.max(2, Math.min(S.vals.length, sty.set.length))).map(cap).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' marks' + (S.vals.length > 2 ? ' (groups 2 and up carry patterns so they stay distinguishable in grayscale and for color-blind readers; keep them when you post)' : '') + ', ' + (sty.text === '#FFFFFF' ? 'white' : 'black') + ' text' + (li ? ', logo in the color the rules require.' : '.');
       ['dlpng', 'dlsvg', 'dlzip'].forEach(function (id) { $(id).disabled = !ok; });
       $('alt').value = altText(S, w, st.type);
     });
