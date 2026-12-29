@@ -27,6 +27,8 @@ Use the files as provided. Please don't recreate, redraw or alter the logo.
 | `ROADMAP.md` | What the kit does not do yet, in rough order: more than two chart colors, data-prep presets, charts from CPUF data, new designer templates |
 | `tools/chart_color_sets.py` | The search for chart color sets with more than two colors. `--write` regenerates `tokens/chart-sets.json`; `--check` fails if it is stale |
 | `index.html` | A one-page front door: pick a background and see the right logo, copy colors, see approved pairings. Works as a GitHub Pages site |
+| `ACCESSIBILITY.md` | The accessibility checklist to run before anything goes out: color, text, keyboard use, and pages AI agents can read. Build Philly Now's kit has the same file |
+| `tools/check_colors.py` | Tests any set of colors against the checklist's color rules and names the pairs that fail |
 | `SKILL.md` | The rules in a form an AI assistant can load before making anything for CPUF |
 
 ## House rules for the logo

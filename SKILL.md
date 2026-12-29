@@ -75,6 +75,10 @@ Ready-made themes:
 - D3 or hand-built SVG: `charts/js/cpuf-charts.js`.
 - Working examples: `examples/vega-lite/` with rendered PNGs in `examples/png/`.
 
+## Accessibility
+
+Run the checklist in `ACCESSIBILITY.md` before delivering anything, and say which lines fail or were not checked. For any set of colors not already in `tokens/pairings.json` or `tokens/chart-sets.json`, run `python3 tools/check_colors.py --on <background> <colors>` first.
+
 ## Making a chart
 
 1. Pick the style by where it will appear: mulberry or black field for social posts and slides, white for reports and the website.
