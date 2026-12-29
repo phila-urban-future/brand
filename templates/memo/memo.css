@@ -1,0 +1,45 @@
+/* CPUF memo. Headings: Bricolage Grotesque Bold. Body: Inter. Text is black, white or mulberry. */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; src: url("{{FONTS}}/Bricolage%20Grotesque/BricolageGrotesque[opsz,wdth,wght].ttf"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; src: url("{{FONTS}}/Inter/Inter[opsz,wght].ttf"); }
+@page {
+  size: letter; margin: .65in .85in .75in;
+  @bottom-left { content: "Center for Philadelphia’s Urban Future  |  cpuf.org"; font: 8pt Inter; color: #000; }
+  @bottom-right { content: counter(page) " of " counter(pages); font: 8pt Inter; color: #000; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10.5pt/1.5 Inter, sans-serif; color: #000; }
+.logo { width: 170px; display: block; }
+h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h2, h3 { font: 700 14pt/1.2 "Bricolage Grotesque", sans-serif; color: #6A1A49; margin: 15pt 0 5pt; break-after: avoid; }
+h3 { font-size: 11.5pt; color: #000; margin-top: 10pt; }
+p { margin: 0 0 7pt; }
+.nb { white-space: nowrap; }
+.source { font-size: 9pt; }
+strong, dt { font-weight: 600; }
+a { color: #6A1A49; }
+dl div { display: flex; } dt { width: 42pt; flex: none; } dd { margin: 0; }
+ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+li { margin-bottom: 4pt; break-inside: avoid; }
+li::marker { color: #6A1A49; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin: 4pt 0 10pt; break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 5pt 8pt; border-bottom: .75pt solid #999; font-weight: 400; }
+thead > tr > * { font-weight: 600; border-bottom: 1.5pt solid #6A1A49; }
+tbody td { font-weight: 600; }
+
+/* letterhead: logo, thin line, title, then names */
+.letterhead header { padding-bottom: 14pt; border-bottom: 2pt solid #6A1A49; margin-bottom: 18pt; }
+.letterhead h1 { font-size: 23pt; }
+.letterhead dl { margin: 10pt 0 14pt; }
+
+/* block: mulberry to the page edges, white logo and title */
+.block { padding: 0 .85in; }
+.block header { background: #6A1A49; color: #fff; margin: 0 -.85in 16pt; padding: .45in .85in .3in; }
+.block h1 { font-size: 25pt; margin-top: 20pt; }
+.block dl { margin: 0 0 14pt; }
+
+/* classic: "Memo" and logo, names between two lines, then title */
+.classic header { display: flex; justify-content: space-between; align-items: flex-end; }
+.classic .label { font: 700 34pt/1 "Bricolage Grotesque", sans-serif; color: #6A1A49; }
+.classic dl { border: solid #000; border-width: 1pt 0; padding: 8pt 0; margin: 14pt 0 16pt; }
+.classic h1 { font-size: 18pt; margin-bottom: 8pt; }

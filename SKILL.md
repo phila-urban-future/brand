@@ -84,6 +84,13 @@ Ready-made themes:
 5. Put the chart in a frame from `templates/` (`social-square-1080-mulberry.svg`, `social-landscape-1600x900-black.svg`, `report-figure-1600x900-white.svg`). The frames already carry the correct logo for their background.
 6. Check the logo against the rule above before delivering.
 
+## Making a memo
+
+1. Copy `templates/memo/example.md`. Fill in `title`, `to`, `from` and `date` at the top, then write the memo below in Markdown: `##` headings, paragraphs, single-level lists, tables, bold, italics and links.
+2. Run `python3 templates/memo/memo.py my-memo.md --style letterhead`. It needs Google Chrome and writes a PDF next to the Markdown file.
+3. Pick a style. `letterhead` (the default) has the logo on white, a thin mulberry line, then the title. `block` puts a white logo and title on a mulberry block. `classic` has a large "Memo" label with the logo at right.
+4. Open the PDF and read every page before sending it. This repo is public, so keep real memos out of it.
+
 ## Do not
 
 - Use the full-color logo on anything but white.
